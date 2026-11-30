@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANATOMY - MEDIAL SIDE OF THE THIGH | TLT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .circular-chart { display: block; margin: 0 auto; max-width: 80%; max-height: 190px; }
+        .circle-bg { fill: none; stroke: #1e293b; stroke-width: 3.8; }
+        .circle { fill: none; stroke-width: 3.8; stroke-linecap: round; animation: progress 1.2s ease-out forwards; }
+        @keyframes progress { 0% { stroke-dasharray: 0 100; } }
+        .percentage { fill: #f8fafc; font-size: 0.6em; text-anchor: middle; font-weight: 700; }
+        .custom-scroll::-webkit-scrollbar { height: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #020617; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .option-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+
+    <div id="app" class="w-full max-w-4xl bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 overflow-hidden min-h-[600px] flex flex-col relative">
+        <!-- Assessment Injected Here -->
+    </div>
+
+    <script>
+        const EXAM_KEY = "medialthigh_ll";
+        const EXAM_SUBJECT = "Anatomy";
+        const EXAM_TOPIC = "ANATOMY - MEDIAL SIDE OF THE THIGH";
+        const TOTAL_TIME_SECONDS = 1800; // 30 minutes
+        const WEB3FORMS_ACCESS_KEY = "a9cd9997-29c3-486f-9667-bb01dfdb0375";
+
+        const rawQuestions = [
+            // UNIBEN-STYLE & CLINICAL VIGNETTES (30 Questions)
+            { q: "A patient presents with an inability to adduct the thigh. Which compartment of the thigh is primarily affected?", c: "Medial compartment", i: ["Anterior compartment", "Posterior compartment", "Gluteal region", "Lateral compartment"], r: "The medial (adductor) compartment of the thigh is primarily dedicated to the adduction of the hip joint." },
+            { q: "A patient has a tear in the fascial septum separating the medial and anterior compartments. Which specific septum is injured?", c: "Medial intermuscular septum", i: ["Posterior intermuscular septum", "Lateral intermuscular septum", "Anterior intermuscular septum", "Femoral septum"], r: "Anteriorly: The medial intermuscular septum separates the medial compartment from the anterior (extensor) compartment." },
+            { q: "Which of the following muscles of the medial compartment is functionally related to the gluteal region and acts as a lateral rotator of the thigh?", c: "Obturator externus", i: ["Pectineus", "Adductor longus", "Adductor brevis", "Gracilis"], r: "The Obturator externus lies deep in this region and is functionally related to the gluteal region, acting as a lateral rotator of the thigh." },
+            { q: "During a dissection, a student identifies a muscle in the middle layer of the medial thigh. Which muscle is this?", c: "Adductor brevis", i: ["Pectineus", "Adductor longus", "Gracilis", "Adductor magnus"], r: "Middle (second) layer: Consists of Adductor brevis." },
+            { q: "A patient suffers a nerve injury resulting in paralysis of the Pectineus. Which dual nerve supply must be compromised to cause complete paralysis?", c: "Femoral nerve and Obturator nerve", i: ["Femoral nerve and Sciatic nerve", "Obturator nerve and Sciatic nerve", "Superior Gluteal nerve and Inferior Gluteal nerve", "Tibial nerve and Common Fibular nerve"], r: "The Pectineus is supplied by the femoral nerve (primarily) and the obturator nerve (variable contribution)." },
+            { q: "A patient presents with an adductor magnus injury affecting its hamstring part. Which nerve is responsible for this specific part of the muscle?", c: "Tibial part of Sciatic nerve", i: ["Obturator nerve", "Femoral nerve", "Superior Gluteal nerve", "Common Fibular nerve"], r: "The Adductor magnus is supplied by the obturator nerve (posterior division, for the adductor part) and the tibial part of sciatic nerve (for the hamstring part)." },
+            { q: "A surgeon is performing a neurectomy to relieve adductor spasm in a patient with spastic paraplegia. Which nerve is being divided?", c: "Obturator nerve", i: ["Femoral nerve", "Sciatic nerve", "Tibial nerve", "Pudendal nerve"], r: "Adductor spasm of the thigh: Spasm of the adductors of the thigh in spastic paraplegia may be relieved by surgical division (neurectomy) of the obturator nerve." },
+            { q: "A patient with hip joint disease complains of pain in the knee. What is the anatomical basis for this referred pain?", c: "The obturator nerve supplies articular branches to both the hip and knee joints", i: ["The femoral nerve supplies both joints", "The sciatic nerve supplies both joints", "The saphenous nerve supplies both joints", "The tibial nerve supplies both joints"], r: "In diseases of the hip joint, the pain may be referred to the knee joint along the obturator nerve (L2, L3, L4) because it supplies both these joints (articular branches)." },
+            { q: "A patient has a fracture of the femoral shaft. Which major artery of the medial compartment is at high risk of injury due to its close proximity to the bone?", c: "Profunda femoris artery", i: ["Obturator artery", "Medial circumflex femoral artery", "Lateral circumflex femoral artery", "Femoral artery"], r: "The Profunda femoris artery is of great clinical importance because it is deeply located and lies in close proximity to the femoral shaft; hence, it is prone to injury in fracture of the femoral shaft." },
+            { q: "A patient is undergoing a femoral hernia repair. The surgeon must be cautious of an abnormal artery known as the 'Corona Mortis'. What is this structure?", c: "An enlarged anastomosis between the pubic branches of the obturator and inferior epigastric arteries", i: ["A branch of the femoral artery supplying the head of the femur", "An abnormal branch of the internal iliac artery", "A branch of the profunda femoris supplying the hamstrings", "An enlarged branch of the lateral circumflex femoral artery"], r: "Corona Mortis: An enlarged anastomosis between the pubic branches of the obturator and inferior epigastric arteries (an abnormal obturator artery descending near the femoral ring); it is at risk during femoral hernia repair." },
+            { q: "During a surgical procedure, a surgeon identifies a branch of the profunda femoris artery that pierces the adductor magnus to supply the posterior compartment. What is this branch called?", c: "Perforating arteries", i: ["Medial circumflex femoral artery", "Lateral circumflex femoral artery", "Obturator artery", "Muscular branches"], r: "Four perforating arteries: These arteries pierce the adductor magnus and the hamstring muscles to supply the posterior compartment of the thigh." },
+            { q: "A patient has avascular necrosis of the femoral head. Which artery's posterior retinacular branches are primarily responsible for supplying this area?", c: "Medial circumflex femoral artery", i: ["Lateral circumflex femoral artery", "Obturator artery", "Profunda femoris artery", "Internal iliac artery"], r: "The medial circumflex femoral artery is especially important because its posterior retinacular branches supply most of the blood to the head and neck of the femur." },
+            { q: "Which nerve separates the anterior and posterior divisions of the obturator nerve as they descend into the thigh?", c: "Adductor brevis", i: ["Pectineus", "Adductor longus", "Adductor magnus", "Gracilis"], r: "Anterior division descends superficial to adductor brevis. Posterior division pierces and descends deep to adductor brevis. Thus, the adductor brevis separates them." },
+            { q: "A patient presents with weakness in extending the thigh at the hip. Which part of the adductor magnus is most likely affected?", c: "Hamstring part", i: ["Adductor part", "Pubofemoral part", "Ischiofemoral part", "Pectineal part"], r: "Adductor magnus actions: Adductor part: Adducts and flexes thigh. Hamstring part: Extends thigh at the hip." },
+            { q: "A patient is unable to medially rotate the leg (with the knee flexed). Which medial thigh muscle is most likely affected?", c: "Gracilis", i: ["Pectineus", "Adductor longus", "Adductor brevis", "Adductor magnus"], r: "Gracilis actions: Adducts thigh; flexes knee; helps to medially rotate leg." },
+            { q: "A patient has a laceration just above the knee. Which medial thigh muscle inserts at the upper part of the medial surface of the tibia, forming part of the pes anserinus?", c: "Gracilis", i: ["Sartorius", "Semitendinosus", "Adductor longus", "Adductor magnus"], r: "Gracilis Insertion: Upper part of the medial surface of the tibia (forms part of the pes anserinus)." },
+            { q: "A patient has a hip joint pathology that affects the obturator externus. Which action will be primarily affected?", c: "Lateral rotation of the thigh", i: ["Medial rotation of the thigh", "Flexion of the thigh", "Extension of the thigh", "Abduction of the thigh"], r: "Obturator externus Actions: Laterally rotates the thigh and stabilizes the head of the femur in the acetabulum." },
+            { q: "The accessory obturator nerve, when present, supplies which muscle and joint?", c: "Pectineus muscle and capsule of the hip joint", i: ["Adductor longus muscle and knee joint", "Gracilis muscle and ankle joint", "Obturator externus muscle and hip joint", "Adductor brevis muscle and knee joint"], r: "Accessory Obturator Nerve: A small, inconstant nerve (L3, L4) that, when present, supplies the Pectineus muscle and the capsule of the hip joint." },
+            { q: "A patient suffers an injury to the obturator nerve at the obturator canal. Which of the following muscles will NOT be paralyzed?", c: "Pectineus (if supplied by femoral nerve)", i: ["Adductor longus", "Adductor brevis", "Gracilis", "Obturator externus"], r: "The Pectineus is primarily supplied by the femoral nerve, so its function might be partially spared if the obturator nerve is injured at the canal." },
+            { q: "During a surgical repair of a femoral hernia, the surgeon identifies an abnormal obturator artery descending near the femoral ring. This artery is derived from which vessel?", c: "Inferior epigastric artery", i: ["Internal iliac artery", "External iliac artery", "Femoral artery", "Profunda femoris artery"], r: "Corona Mortis: Sometimes the anastomosis is so large that the obturator artery appears to be a branch of the inferior epigastric artery." },
+            { q: "Which muscle of the medial compartment of the thigh is innervated by the obturator nerve and acts to flex the knee and medially rotate the leg?", c: "Gracilis", i: ["Adductor longus", "Adductor brevis", "Pectineus", "Obturator externus"], r: "Gracilis Actions: Adducts thigh; flexes knee; helps to medially rotate leg." },
+            { q: "A patient presents with a weakness in hip flexion and adduction. Which muscle of the anterior layer of the medial thigh is most likely affected?", c: "Pectineus", i: ["Adductor magnus", "Obturator externus", "Adductor brevis", "Gracilis"], r: "Pectineus Actions: Adducts and flexes the thigh; assists in medial rotation." },
+            { q: "Which specific branch of the profunda femoris artery supplies the head of the femur and the quadriceps?", c: "Lateral circumflex femoral artery", i: ["Medial circumflex femoral artery", "Perforating arteries", "Obturator artery", "Muscular branches"], r: "Lateral circumflex femoral artery: Passes laterally, giving ascending, transverse, and descending branches, supplying the head of the femur and the quadriceps." },
+            { q: "Which of the following is the origin of the hamstring part of the Adductor magnus?", c: "Ischial tuberosity", i: ["Inferior ramus of pubis", "Ramus of ischium", "Body of pubis", "Pectineal line of pubis"], r: "Adductor magnus Origin: Adductor part: Inferior ramus of pubis and ramus of ischium. Hamstring part: Ischial tuberosity." },
+            { q: "Which of the following is the insertion of the Adductor magnus (hamstring part)?", c: "Adductor tubercle", i: ["Gluteal tuberosity", "Linea aspera", "Medial supracondylar line", "Pectineal line"], r: "Adductor magnus Insertion: Adductor part: Gluteal tuberosity, linea aspera, and medial supracondylar line. Hamstring part: Adductor tubercle." },
+            { q: "A patient has a condition affecting the obturator nerve. Which of the following muscles will NOT be affected by loss of obturator nerve function?", c: "Pectineus (if supplied primarily by femoral)", i: ["Adductor longus", "Adductor brevis", "Adductor magnus", "Gracilis"], r: "The Pectineus is primarily supplied by the femoral nerve, so it may be spared." },
+            { q: "The obturator nerve is derived from which nerve roots?", c: "L2, L3, L4", i: ["L1, L2, L3", "L3, L4, L5", "L4, L5, S1", "L1, L2, L3, L4"], r: "The obturator nerve (L2, L3, L4) is the chief nerve of the medial compartment." },
+            { q: "Which specific nerve provides a cutaneous branch to the skin on the medial side of the thigh?", c: "Anterior division of obturator nerve", i: ["Posterior division of obturator nerve", "Femoral nerve", "Sciatic nerve", "Accessory obturator nerve"], r: "Anterior Division: Provides a cutaneous branch to the skin on the medial side of the thigh." },
+            { q: "A patient has a lesion in the posterior division of the obturator nerve. Which muscle is most likely paralyzed?", c: "Obturator externus", i: ["Adductor longus", "Adductor brevis", "Gracilis", "Pectineus"], r: "Posterior Division: Supplies the Obturator externus and Adductor magnus muscles, and gives an articular branch to the knee joint." },
+            { q: "Which of the following is the origin of the Gracilis muscle?", c: "Body and inferior ramus of pubis", i: ["Ischial tuberosity", "Pectineal line of pubis", "Superior pubic ramus", "External surface of obturator membrane"], r: "Gracilis Origin: Body and inferior ramus of pubis." },
+            
+            // DIRECT RECALL (20 Questions)
+            { q: "The medial compartment of the thigh is primarily dedicated to which action?", c: "Adduction of the hip joint", i: ["Abduction of the hip joint", "Flexion of the knee", "Extension of the hip joint", "Lateral rotation of the thigh"], r: "The medial (adductor) compartment of the thigh is primarily dedicated to the adduction of the hip joint." },
+            { q: "Which fascial septum separates the medial compartment from the posterior compartment?", c: "Posterior intermuscular septum", i: ["Medial intermuscular septum", "Anterior intermuscular septum", "Lateral intermuscular septum", "Femoral septum"], r: "Posteriorly: The posterior intermuscular septum separates it from the posterior (flexor) compartment." },
+            { q: "Which of the following muscles is NOT part of the anterior layer of the medial compartment?", c: "Adductor brevis", i: ["Pectineus", "Adductor longus", "Gracilis", "None of the above"], r: "Anterior (first) layer: Consists of Pectineus, Adductor longus, and Gracilis. Adductor brevis is in the middle layer." },
+            { q: "Which of the following muscles is in the posterior layer of the medial compartment?", c: "Adductor magnus", i: ["Adductor brevis", "Pectineus", "Adductor longus", "Gracilis"], r: "Posterior (third) layer: Consists of Adductor magnus." },
+            { q: "The Pectineus inserts onto which structure?", c: "Pectineal line of femur", i: ["Linea aspera", "Adductor tubercle", "Medial surface of tibia", "Trochanteric fossa"], r: "Pectineus Insertion: Pectineal line of femur." },
+            { q: "What is the nerve supply of the Adductor longus?", c: "Obturator nerve (Anterior division)", i: ["Obturator nerve (Posterior division)", "Femoral nerve", "Tibial part of Sciatic nerve", "Accessory obturator nerve"], r: "Adductor longus Nerve Supply: Obturator nerve (Anterior division) (L2, L3, L4)." },
+            { q: "Where does the Adductor brevis insert?", c: "Pectineal line and upper part of the medial lip of the linea aspera", i: ["Middle third of the medial lip of the linea aspera", "Adductor tubercle", "Gluteal tuberosity", "Pectineal line of pubis"], r: "Adductor brevis Insertion: Pectineal line and upper part of the medial lip of the linea aspera." },
+            { q: "What is the nerve supply of the Gracilis?", c: "Obturator nerve (Anterior division)", i: ["Obturator nerve (Posterior division)", "Femoral nerve", "Tibial part of Sciatic nerve", "Accessory obturator nerve"], r: "Gracilis Nerve Supply: Obturator nerve (Anterior division) (L2, L3)." },
+            { q: "Which muscle originates from the external surface of the obturator membrane and surrounding bone?", c: "Obturator externus", i: ["Pectineus", "Adductor longus", "Adductor brevis", "Gracilis"], r: "Obturator externus Origin: External surface of obturator membrane and surrounding bone (pubis and ischium)." },
+            { q: "Where does the Obturator externus insert?", c: "Trochanteric fossa of the femur", i: ["Adductor tubercle", "Pectineal line", "Linea aspera", "Medial surface of tibia"], r: "Obturator externus Insertion: Trochanteric fossa of the femur." },
+            { q: "Which nerve roots contribute to the Obturator nerve?", c: "L2, L3, L4", i: ["L1, L2, L3", "L3, L4, L5", "L4, L5, S1", "L5, S1, S2"], r: "The obturator nerve (L2, L3, L4) is the chief nerve of the medial compartment." },
+            { q: "Through which opening does the obturator nerve enter the thigh?", c: "Obturator canal", i: ["Femoral ring", "Adductor hiatus", "Greater sciatic foramen", "Lesser sciatic foramen"], r: "The obturator nerve descends through the pelvis and enters the thigh by passing through the obturator canal." },
+            { q: "The anterior division of the obturator nerve descends superficial to which muscle?", c: "Adductor brevis", i: ["Adductor longus", "Adductor magnus", "Pectineus", "Gracilis"], r: "Anterior Division Course: Descends deep to the pectineus and adductor longus, and superficial to the adductor brevis." },
+            { q: "The posterior division of the obturator nerve descends deep to which muscle?", c: "Adductor brevis", i: ["Adductor longus", "Adductor magnus", "Pectineus", "Gracilis"], r: "Posterior Division Course: Pierces and descends deep to the adductor brevis, lying on the adductor magnus." },
+            { q: "Which nerve provides an articular branch to the knee joint?", c: "Posterior division of obturator nerve", i: ["Anterior division of obturator nerve", "Femoral nerve", "Accessory obturator nerve", "Sciatic nerve"], r: "Posterior Division: Supplies the Obturator externus and Adductor magnus muscles, and gives an articular branch to the knee joint." },
+            { q: "The Profunda femoris artery arises from which artery?", c: "Femoral artery", i: ["Internal iliac artery", "External iliac artery", "Popliteal artery", "Obturator artery"], r: "Profunda Femoris Artery is the largest and most important branch of the femoral artery." },
+            { q: "The Obturator artery is a branch of which artery?", c: "Internal iliac artery", i: ["External iliac artery", "Femoral artery", "Profunda femoris artery", "Inferior epigastric artery"], r: "Obturator Artery: It is a branch of the internal iliac artery within the pelvis." },
+            { q: "What is the "Corona Mortis" (Crown of Death)?", c: "An abnormal obturator artery descending near the femoral ring", i: ["A branch of the profunda femoris supplying the hamstrings", "An enlarged branch of the lateral circumflex femoral artery", "A branch of the femoral artery supplying the head of the femur", "An abnormal branch of the internal iliac artery"], r: "Corona Mortis: An enlarged anastomosis between the pubic branches of the obturator and inferior epigastric arteries (an abnormal obturator artery descending near the femoral ring); it is at risk during femoral hernia repair." },
+            { q: "Which artery provides the main blood supply to the head and neck of the femur?", c: "Medial circumflex femoral artery", i: ["Lateral circumflex femoral artery", "Obturator artery", "Profunda femoris artery", "Internal iliac artery"], r: "The medial circumflex femoral artery is especially important because its posterior retinacular branches supply most of the blood to the head and neck of the femur." },
+            { q: "The four perforating arteries pierce which muscle?", c: "Adductor magnus", i: ["Adductor longus", "Adductor brevis", "Gracilis", "Pectineus"], r: "Four perforating arteries: These arteries pierce the adductor magnus and the hamstring muscles to supply the posterior compartment of the thigh." }
+        ];
+
+        let candidateID = ""; 
+        let candidateDept = ""; 
+        let questions = []; 
+        let currentQ = 0; 
+        let answers = {}; 
+        let flagged = {}; 
+        let timeLeft = TOTAL_TIME_SECONDS; 
+        let isSubmitted = false; 
+        let timerInterval;
+        let examStartTime = 0;
+        const appDiv = document.getElementById('app');
+
+        window.addEventListener('beforeunload', (e) => {
+            if (!isSubmitted && candidateID && timeLeft > 0) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        const icons = {
+            user: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            book: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /></svg>`,
+            clock: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            check: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>`,
+            flag: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" /></svg>`,
+            flagSolid: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd" /></svg>`
+        };
+
+        const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+
+        function getActiveStateKey(id) { return `tlt_active_exam_${EXAM_KEY}_${id}`; }
+
+        function saveActiveState() {
+            if (!candidateID || isSubmitted) return;
+            const state = { candidateID, candidateDept, questions, currentQ, answers, flagged, examStartTime, totalTime: TOTAL_TIME_SECONDS };
+            localStorage.setItem(getActiveStateKey(candidateID), JSON.stringify(state));
+        }
+
+        function clearActiveState() {
+            if (candidateID) localStorage.removeItem(getActiveStateKey(candidateID));
+        }
+
+        function initApp() {
+            const rawSession = localStorage.getItem('tlt_session');
+            let sessionID = "";
+            if (rawSession) { try { sessionID = JSON.parse(rawSession).id || ""; } catch(e) {} }
+
+            if (sessionID) {
+                const activeStateRaw = localStorage.getItem(getActiveStateKey(sessionID));
+                if (activeStateRaw) {
+                    try {
+                        const state = JSON.parse(activeStateRaw);
+                        const elapsed = Math.floor((Date.now() - state.examStartTime) / 1000);
+                        const remaining = state.totalTime - elapsed;
+
+                        if (remaining > 0) {
+                            candidateID = state.candidateID; candidateDept = state.candidateDept;
+                            questions = state.questions; currentQ = state.currentQ || 0;
+                            answers = state.answers || {}; flagged = state.flagged || {};
+                            timeLeft = remaining; examStartTime = state.examStartTime;
+                            startTimer(); renderExam(); return;
+                        } else {
+                            candidateID = state.candidateID; candidateDept = state.candidateDept;
+                            questions = state.questions; answers = state.answers || {}; 
+                            flagged = state.flagged || {}; timeLeft = 0;
+                            clearActiveState(); submitQuiz(); return;
+                        }
+                    } catch(e) {}
+                }
+            }
+
+            renderLogin();
+            if (sessionID) {
+                const idField = document.getElementById('cand-id');
+                if (idField) { idField.value = sessionID; validateInput(); }
+            }
+        }
+
+        function validateInput() {
+            const idInput = document.getElementById('cand-id').value.trim().toUpperCase();
+            const dInput = document.getElementById('cand-dept').value.trim();
+            const btn = document.getElementById('start-btn');
+            const errorMsg = document.getElementById('id-error');
+            const isValidId = /^TLT260(59\d{2}|60\d{2}|6100)$/.test(idInput);
+            
+            if (idInput !== "" && !isValidId) errorMsg.classList.remove('opacity-0');
+            else errorMsg.classList.add('opacity-0');
+
+            if (isValidId && dInput) { 
+                btn.disabled = false; 
+                btn.className = "w-full py-3.5 mt-2 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-900/50 transition-all active:scale-[0.98]"; 
+            } else { 
+                btn.disabled = true; 
+                btn.className = "w-full py-3.5 mt-2 rounded-xl font-semibold text-slate-500 bg-slate-800 cursor-not-allowed transition-all"; 
+            }
+        }
+
+        function startExam() {
+            candidateID = document.getElementById('cand-id').value.trim().toUpperCase(); 
+            candidateDept = document.getElementById('cand-dept').value.trim();
+            localStorage.setItem('tlt_session', JSON.stringify({ id: candidateID, timestamp: Date.now() }));
+
+            questions = rawQuestions.sort(() => Math.random() - 0.5).map(q => { 
+                const opts = [q.c, ...q.i].sort(() => Math.random() - 0.5); 
+                return { ...q, options: opts }; 
+            });
+
+            examStartTime = Date.now(); timeLeft = TOTAL_TIME_SECONDS;
+            saveActiveState(); startTimer(); renderExam();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+                timeLeft = TOTAL_TIME_SECONDS - elapsed;
+
+                if (timeLeft > 0 && !isSubmitted) { 
+                    const display = document.getElementById('timer-display');
+                    if (display) { 
+                        display.innerText = formatTime(timeLeft); 
+                        if (timeLeft < 300) display.parentElement.classList.add('text-red-400', 'animate-pulse'); 
+                    }
+                } else if (timeLeft <= 0 && !isSubmitted) {
+                    clearInterval(timerInterval); submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function renderLogin() {
+            const timeInMinutes = Math.floor(TOTAL_TIME_SECONDS / 60);
+            appDiv.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-full p-8 md:p-12">
+                    <div class="w-16 h-16 bg-blue-900/50 text-blue-400 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-blue-800/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-900/30 px-3 py-1 rounded border border-blue-800/30 mb-3">${EXAM_SUBJECT}</span>
+                    <h1 class="text-3xl font-bold text-white tracking-tight text-center mb-2">${EXAM_TOPIC}</h1>
+                    <p class="text-slate-400 text-center mb-8 max-w-sm">Enter details to proceed. You have <strong>${timeInMinutes} minutes</strong> for <strong>${rawQuestions.length} questions</strong>.</p>
+                    <div class="w-full max-w-md space-y-4">
+                        <form onsubmit="event.preventDefault(); if(!document.getElementById('start-btn').disabled) startExam();" class="w-full">
+                            <div class="relative mb-4">${icons.user}<input type="text" id="cand-id" name="tlt_exam_cand_id" autocomplete="username" oninput="validateInput()" class="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:bg-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all text-white placeholder:text-slate-600 font-mono uppercase" placeholder="ID (e.g. TLT2605900)"><p id="id-error" class="text-xs text-red-400 mt-1.5 font-medium ml-1 opacity-0 transition-opacity">Access Denied. ID not in registry.</p></div>
+                            <div class="relative">${icons.book}<input type="text" id="cand-dept" oninput="validateInput()" class="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:bg-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all text-white placeholder:text-slate-600" placeholder="Department / Course"></div>
+                            <button type="submit" id="start-btn" disabled class="w-full py-3.5 mt-6 rounded-xl font-semibold text-slate-500 bg-slate-800 cursor-not-allowed transition-all">Start Assessment</button>
+                        </form>
+                    </div>
+                </div>`;
+        }
+
+        function renderExam() {
+            let savedScroll = 0;
+            const existingGrid = document.getElementById('q-nav-grid');
+            if (existingGrid) savedScroll = existingGrid.scrollLeft;
+
+            const q = questions[currentQ]; 
+            const hasAnsweredAll = Object.keys(answers).length === questions.length; 
+            const progressPct = (Object.keys(answers).length / questions.length) * 100;
+            const isFlagged = flagged[currentQ] || false;
+            
+            let gridHTML = `<div id="q-nav-grid" class="flex gap-2 overflow-x-auto pb-3 custom-scroll mb-6">`;
+            questions.forEach((_, idx) => {
+                const isAns = answers[idx] !== undefined; 
+                const isCurr = idx === currentQ;
+                const isF = flagged[idx];
+                let btnClass = "min-w-[36px] h-9 rounded-lg font-medium text-xs flex items-center justify-center transition-all flex-shrink-0 cursor-pointer ";
+                if (isCurr && isAns) btnClass += "bg-blue-600 text-white shadow-md shadow-blue-500/30";
+                else if (isCurr) btnClass += "border-2 border-blue-500 text-blue-400 bg-blue-950/50";
+                else if (isF) btnClass += "bg-yellow-900/50 text-yellow-400 border border-yellow-700/50 hover:bg-yellow-900";
+                else if (isAns) btnClass += "bg-slate-800 text-slate-200 hover:bg-slate-700";
+                else btnClass += "bg-slate-950 text-slate-500 border border-slate-800 hover:border-slate-700 hover:text-slate-300";
+                gridHTML += `<div id="q-btn-${idx}" onclick="jumpToQ(${idx})" class="${btnClass}">${idx + 1}</div>`;
+            }); 
+            gridHTML += `</div>`;
+
+            let optionsHTML = `<div class="space-y-3 mt-6">`;
+            q.options.forEach((opt, idx) => {
+                const isSelected = answers[currentQ] === opt;
+                optionsHTML += `<button onclick="selectOption(${idx})" class="option-btn w-full text-left p-4 rounded-xl border-2 ${isSelected ? 'border-blue-500 bg-blue-950/40' : 'border-slate-800 bg-slate-950/50 hover:border-slate-700 hover:bg-slate-900'}">
+                    <div class="flex items-start gap-4">
+                        <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center mt-0.5 flex-shrink-0 font-bold text-xs ${isSelected ? 'border-blue-500 bg-blue-600 text-white' : 'border-slate-700 text-slate-500'}">${optionLetters[idx]}</div>
+                        <span class="text-slate-200 text-base leading-relaxed ${isSelected ? 'font-medium text-white' : ''}">${opt}</span>
+                    </div>
+                </button>`;
+            }); 
+            optionsHTML += `</div>`;
+
+            appDiv.innerHTML = `
+                <div class="bg-slate-950 text-white px-6 py-4 flex justify-between items-center flex-wrap gap-4 border-b border-slate-800">
+                    <div class="flex-1 min-w-0">
+                        <span class="text-[11px] font-bold text-blue-400 uppercase tracking-widest">${EXAM_SUBJECT}</span>
+                        <h2 class="text-sm font-bold text-slate-200">${EXAM_TOPIC}</h2>
+                        <div class="text-xs mt-1 font-mono text-slate-400 truncate">${candidateID} <span class="text-slate-600 mx-1">•</span> <span class="font-sans">${candidateDept}</span></div>
+                    </div>
+                    <div class="flex items-center gap-4 shrink-0">
+                        <button onclick="toggleFlag()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border ${isFlagged ? 'bg-yellow-900/40 border-yellow-700/50 text-yellow-400' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'} transition-colors text-xs font-semibold">
+                            ${isFlagged ? icons.flagSolid : icons.flag} ${isFlagged ? 'Flagged' : 'Flag for Review'}
+                        </button>
+                        <div class="flex items-center gap-2 bg-slate-900 px-4 py-2 rounded-lg border border-slate-800 font-mono text-lg font-bold text-blue-400 shadow-inner">${icons.clock}<span id="timer-display">${formatTime(Math.max(0, timeLeft))}</span></div>
+                    </div>
+                </div>
+                <div class="h-1 w-full bg-slate-950"><div class="h-full bg-blue-500 transition-all duration-300" style="width: ${progressPct}%"></div></div>
+                <div class="p-6 md:p-8 flex-1 flex flex-col">
+                    ${gridHTML}
+                    <div class="flex-1"><div class="flex items-start gap-4 mb-2"><span class="text-4xl font-black text-slate-700">${currentQ + 1}</span><h2 class="text-xl md:text-2xl font-semibold text-white leading-snug mt-1">${q.q}</h2></div>${optionsHTML}</div>
+                    <div class="mt-10 flex justify-between items-center"><button onclick="changeQ(-1)" class="px-6 py-3 rounded-xl font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed" ${currentQ === 0 ? 'disabled' : ''}>← Previous</button>${hasAnsweredAll || currentQ === questions.length - 1 ? `<button onclick="submitQuiz()" class="px-8 py-3 rounded-xl font-bold text-white bg-green-600 hover:bg-green-500 shadow-lg shadow-green-900/30 transition-all active:scale-95">Submit Exam</button>` : `<button onclick="changeQ(1)" class="px-8 py-3 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors shadow-md active:scale-95">Next →</button>`}</div>
+                </div>`;
+
+            const newGrid = document.getElementById('q-nav-grid');
+            if (newGrid) {
+                newGrid.scrollLeft = savedScroll;
+                const activeBtn = document.getElementById(`q-btn-${currentQ}`);
+                if (activeBtn) {
+                    const gridRect = newGrid.getBoundingClientRect();
+                    const btnRect = activeBtn.getBoundingClientRect();
+                    if (btnRect.left < gridRect.left || btnRect.right > gridRect.right) {
+                        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                }
+            }
+        }
+
+        async function submitQuiz() {
+            isSubmitted = true; clearInterval(timerInterval); clearActiveState();
+
+            appDiv.innerHTML = `<div class="flex flex-col items-center justify-center h-full p-12"><div class="w-12 h-12 border-4 border-slate-800 border-t-blue-500 rounded-full animate-spin mb-4"></div><p class="text-slate-400 font-medium animate-pulse">Calculating score & transmitting verification...</p></div>`;
+            
+            const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+            const timeSpentSeconds = Math.min(TOTAL_TIME_SECONDS, elapsed > 0 ? elapsed : TOTAL_TIME_SECONDS - timeLeft); 
+            
+            let score = 0;
+            questions.forEach((q, index) => { if (answers[index] === q.c) score++; });
+            const percentage = Math.round((score / questions.length) * 100); 
+            let emailStatus = "";
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString();
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            const newRecord = { examTitle: EXAM_TOPIC, subject: EXAM_SUBJECT, score, total: questions.length, percent: percentage, date: dateStr, time: timeStr };
+
+            try {
+                const storageKey = 'tlt_score_history_' + candidateID;
+                const existingHistory = JSON.parse(localStorage.getItem(storageKey) || "[]");
+                existingHistory.unshift(newRecord);
+                localStorage.setItem(storageKey, JSON.stringify(existingHistory));
+            } catch(e) {}
+
+            if (WEB3FORMS_ACCESS_KEY) {
+                try {
+                    const response = await fetch('https://api.web3forms.com/submit', { 
+                        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, 
+                        body: JSON.stringify({ access_key: WEB3FORMS_ACCESS_KEY, name: candidateID, email: "system@mockexam.com", subject: `Exam Result: ${candidateID} - ${percentage}% (${EXAM_TOPIC})`, from_name: "Mock Exam Portal", Subject: EXAM_SUBJECT, Topic: EXAM_TOPIC, Candidate_ID: candidateID, Department: candidateDept, Score: `${score} out of ${questions.length} (${percentage}%)`, Time_Spent: formatTime(timeSpentSeconds) }) 
+                    });
+                    if (response.status === 200) { emailStatus = `<div class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-green-950/60 text-green-400 text-sm font-semibold rounded-full border border-green-800/60">${icons.check} Result verified & logged</div>`; } else { throw new Error("Failed"); }
+                } catch (e) { emailStatus = `<div class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-red-950/60 text-red-400 text-sm font-semibold rounded-full border border-red-800/60">${icons.x} Verification offline. Saved locally.</div>`; }
+            } 
+            renderResults(score, percentage, emailStatus, dateStr, timeStr);
+        }
+
+        let currentResultFilter = 'all';
+
+        function renderResults(score, percentage, emailStatus, dateStr, timeStr) {
+            const strokeColor = percentage >= 70 ? '#22c55e' : percentage >= 50 ? '#f59e0b' : '#ef4444';
+            
+            appDiv.innerHTML = `
+                <div class="bg-slate-950 text-white p-6 md:p-8 text-center border-b border-slate-800">
+                    <span class="inline-block text-[11px] font-bold tracking-widest uppercase bg-blue-900/40 text-blue-400 border border-blue-800/50 px-3 py-1 rounded mb-2">${EXAM_SUBJECT}</span>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">${EXAM_TOPIC}</h1>
+                    <div class="flex justify-center items-center gap-4 mt-3 pt-3 border-t border-slate-800/80 font-mono text-xs text-slate-400">
+                        <span class="text-blue-400 font-bold">${candidateID}</span> <span class="text-slate-600">•</span> <span class="text-slate-300 font-sans">${candidateDept}</span> <span class="text-slate-600">•</span> <span>${dateStr} ${timeStr}</span>
+                    </div>
+                </div>
+
+                <div class="p-6 md:p-8 text-center border-b border-slate-800">
+                    <div class="relative w-40 h-40 mx-auto mb-2">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle" stroke="${strokeColor}" stroke-dasharray="${percentage}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <text x="18" y="21" class="percentage">${percentage}%</text>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-black text-white mb-2">${score} / ${questions.length} Correct</h2>
+                    <p class="text-xs text-slate-400 mb-6 uppercase tracking-wider font-semibold">${percentage >= 70 ? 'Distinction Standard' : percentage >= 50 ? 'Pass Standard' : 'Requires Revision'}</p>
+                    <div class="flex justify-center">
+                        <a href="index.html" class="inline-flex items-center justify-center px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl transition-all text-sm shadow-lg shadow-blue-900/30 active:scale-95">Return to Dashboard</a>
+                    </div>
+                    ${emailStatus}
+                </div>
+
+                <div class="p-6 md:p-10 bg-slate-950 flex-1">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                        <h3 class="text-lg font-bold text-white">Question Analysis</h3>
+                        <div class="flex gap-2 bg-slate-900 p-1 rounded-lg border border-slate-800 overflow-x-auto custom-scroll w-full md:w-auto">
+                            <button onclick="setResultFilter('all')" id="filter-btn-all" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-blue-600 text-white whitespace-nowrap">All</button>
+                            <button onclick="setResultFilter('correct')" id="filter-btn-correct" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Correct</button>
+                            <button onclick="setResultFilter('incorrect')" id="filter-btn-incorrect" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Incorrect</button>
+                            <button onclick="setResultFilter('answered')" id="filter-btn-answered" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Answered</button>
+                            <button onclick="setResultFilter('unanswered')" id="filter-btn-unanswered" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Unanswered</button>
+                        </div>
+                    </div>
+                    <div id="results-container" class="space-y-6"></div>
+                </div>
+            `;
+            currentResultFilter = 'all';
+            renderResultQuestions();
+        }
+
+        function setResultFilter(filter) {
+            currentResultFilter = filter;
+            ['all', 'correct', 'incorrect', 'answered', 'unanswered'].forEach(f => {
+                const btn = document.getElementById(`filter-btn-${f}`);
+                if (f === filter) btn.className = "px-3 py-1.5 text-xs font-semibold rounded-md bg-blue-600 text-white whitespace-nowrap";
+                else btn.className = "px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap";
+            });
+            renderResultQuestions();
+        }
+
+        function renderResultQuestions() {
+            const container = document.getElementById('results-container');
+            container.innerHTML = '';
+            let count = 0;
+
+            questions.forEach((q, index) => {
+                const userAns = answers[index]; 
+                const isCorrect = userAns === q.c;
+                const isAnswered = userAns !== undefined;
+                
+                if (currentResultFilter === 'correct' && !isCorrect) return;
+                if (currentResultFilter === 'incorrect' && (isCorrect || !isAnswered)) return;
+                if (currentResultFilter === 'answered' && !isAnswered) return;
+                if (currentResultFilter === 'unanswered' && isAnswered) return;
+
+                count++;
+                const icon = isCorrect ? `<div class="w-8 h-8 rounded-full bg-green-950 text-green-400 flex items-center justify-center flex-shrink-0 mt-0.5 border border-green-800">${icons.check}</div>` : `<div class="w-8 h-8 rounded-full bg-red-950 text-red-400 flex items-center justify-center flex-shrink-0 mt-0.5 border border-red-800">${icons.x}</div>`;
+                
+                container.innerHTML += `<div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-sm flex gap-4">${icon}<div class="flex-1"><p class="font-semibold text-white text-base md:text-lg mb-4 leading-snug"><span class="text-slate-500 font-bold mr-2">${index + 1}.</span>${q.q}</p><div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4"><div class="bg-slate-950 p-3 rounded-lg border border-slate-800"><span class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Your Answer</span><span class="${isCorrect ? 'text-green-400' : 'text-red-400 line-through'} font-medium">${userAns || 'Not Answered'}</span></div>${!isCorrect ? `<div class="bg-green-950/40 p-3 rounded-lg border border-green-900/50"><span class="block text-xs font-bold text-green-500 uppercase tracking-wider mb-1">Correct Answer</span><span class="text-green-300 font-medium">${q.c}</span></div>` : ''}</div><div class="bg-blue-950/30 p-4 rounded-xl border border-blue-900/40"><span class="flex items-center gap-2 font-bold text-blue-400 text-xs uppercase tracking-wider mb-2">Rationale</span><p class="text-sm text-slate-300 leading-relaxed">${q.r}</p></div></div></div>`;
+            });
+
+            if (count === 0) {
+                container.innerHTML = `<p class="text-slate-500 text-center py-8">No questions match this filter.</p>`;
+            }
+        }
+
+        function formatTime(seconds) { 
+            const m = Math.floor(seconds / 60).toString().padStart(2, '0'); 
+            const s = (seconds % 60).toString().padStart(2, '0'); 
+            return `${m}:${s}`; 
+        }
+
+        window.selectOption = function(idx) { 
+            if (isSubmitted) return; 
+            answers[currentQ] = questions[currentQ].options[idx]; 
+            saveActiveState(); renderExam(); 
+        }
+        window.changeQ = function(delta) { 
+            if (isSubmitted) return; 
+            const newQ = currentQ + delta; 
+            if (newQ >= 0 && newQ < questions.length) { 
+                currentQ = newQ; saveActiveState(); renderExam(); 
+            } 
+        }
+        window.jumpToQ = function(idx) { 
+            if (isSubmitted) return; 
+            currentQ = idx; saveActiveState(); renderExam(); 
+        }
+        window.toggleFlag = function() {
+            if (isSubmitted) return;
+            flagged[currentQ] = !flagged[currentQ];
+            saveActiveState(); renderExam();
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
