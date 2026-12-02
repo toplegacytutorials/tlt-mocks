@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHYSIOLOGY - HAEMOPOIESIS, ERYTHROCYTES, ERYTHROPOIESIS, HAEMOGLOBIN & IRON METABOLISM | TLT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .circular-chart { display: block; margin: 0 auto; max-width: 80%; max-height: 190px; }
+        .circle-bg { fill: none; stroke: #1e293b; stroke-width: 3.8; }
+        .circle { fill: none; stroke-width: 3.8; stroke-linecap: round; animation: progress 1.2s ease-out forwards; }
+        @keyframes progress { 0% { stroke-dasharray: 0 100; } }
+        .percentage { fill: #f8fafc; font-size: 0.6em; text-anchor: middle; font-weight: 700; }
+        .custom-scroll::-webkit-scrollbar { height: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #020617; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .option-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+
+    <div id="app" class="w-full max-w-4xl bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 overflow-hidden min-h-[600px] flex flex-col relative">
+        <!-- Assessment Injected Here -->
+    </div>
+
+    <script>
+        const EXAM_KEY = "haem_eryth_iron";
+        const EXAM_SUBJECT = "Physiology";
+        const EXAM_TOPIC = "PHYSIOLOGY - HAEMOPOIESIS, ERYTHROCYTES, ERYTHROPOIESIS, HAEMOGLOBIN & IRON METABOLISM";
+        const TOTAL_TIME_SECONDS = 1800; // 30 minutes
+        const WEB3FORMS_ACCESS_KEY = "a9cd9997-29c3-486f-9667-bb01dfdb0375";
+
+        const rawQuestions = [
+            // UNIBEN-STYLE & CLINICAL VIGNETTES (30 Questions)
+            { q: "A patient with end-stage bilateral kidney failure develops severe anaemia. What is the primary physiological reason for this?", c: "The kidneys normally secrete ~90% of erythropoietin (EPO)", i: ["The kidneys are the primary site of red blood cell destruction", "The kidneys secrete intrinsic factor necessary for B12 absorption", "The kidneys are the main site of iron storage", "The kidneys produce 90% of the body's haemoglobin"], r: "When both kidneys are removed or destroyed, the patient invariably becomes severely anaemic because ~90% of erythropoietin (EPO) is secreted by peritubular cells of the kidneys." },
+            { q: "A patient with chronic atrophic gastritis presents with megaloblastic anaemia. Which specific factor produced by gastric parietal cells is deficient?", c: "Intrinsic Factor of Castle", i: ["Extrinsic Factor", "Folic Acid", "Erythropoietin", "Ferroportin"], r: "Intrinsic Factor of Castle is a glycoprotein secreted by gastric parietal cells; strictly necessary for absorption of Vitamin B12. Deficiency causes pernicious anaemia." },
+            { q: "A patient presents with lead poisoning. A blood smear would most likely reveal which intracellular inclusion body?", c: "Punctate Basophilia (Basophilic Stippling)", i: ["Howell-Jolly Bodies", "Cabot Rings", "Heinz Bodies", "Pappenheimer Bodies"], r: "Punctate Basophilia (Basophilic Stippling): Fine or coarse bluish-purple dots scattered in RBC cytoplasm made of precipitated ribosomal RNA (classic in lead poisoning)." },
+            { q: "A patient who underwent a splenectomy has a blood smear showing small, round, dark-purple dots representing leftover nuclear DNA fragments. What are these inclusions?", c: "Howell-Jolly Bodies", i: ["Cabot Rings", "Punctate Basophilia", "Heinz Bodies", "Malaria parasites"], r: "Howell-Jolly Bodies represent leftover nuclear DNA fragments normally plucked out by the spleen (seen after splenectomy)." },
+            { q: "A patient living at high altitude is found to have an elevated RBC count. What is the physiological mechanism behind this?", c: "Lower atmospheric O2 triggers EPO release", i: ["Testosterone stimulates EPO", "Increased plasma volume causes haemodilution", "Relative fetal hypoxia persists into adulthood", "Decreased metabolic demand stimulates EPO"], r: "Physiological Increase of RBCs: High Altitude - Lower atmospheric O2 triggers EPO release." },
+            { q: "A patient is diagnosed with Primary Polycythaemia (Polycythaemia Vera). What is the underlying cause?", c: "Myeloproliferative malignancy of red bone marrow", i: ["Chronic pathological hypoxia", "High barometric pressures", "Pregnancy-induced haemodilution", "Iron deficiency anaemia"], r: "Primary Polycythaemia (Polycythaemia Vera): Myeloproliferative malignancy of red bone marrow (uncontrolled RBC overproduction independent of EPO)." },
+            { q: "A patient with carbon monoxide (CO) poisoning suffers from fatal tissue hypoxia. What is the mechanism of carboxyhaemoglobin toxicity?", c: "Hb has 200x greater affinity for CO than O2, blocking O2 loading/unloading", i: ["CO oxidizes ferrous iron to ferric iron", "CO irreversibly binds to RBCs until they die", "CO destroys the carbonic anhydrase enzyme", "CO prevents the synthesis of globin chains"], r: "Carboxyhaemoglobin: CO + Hb. Hb has 200x greater affinity for CO than O2, blocking O2 loading/unloading leading to tissue hypoxia." },
+            { q: "A patient is exposed to hydrogen sulfide (H2S) from industrial waste. Their blood derivative is irreversible and only cleared when the affected RBCs die. What is this derivative?", c: "Sulfhaemoglobin", i: ["Carboxyhaemoglobin", "Methaemoglobin", "Oxyhaemoglobin", "HbA1c"], r: "Sulfhaemoglobin is formed by H2S + Hb. It is irreversible! Only cleared when affected RBCs die after their 120-day lifespan." },
+            { q: "A patient with chronic inflammation has low plasma iron levels due to the action of hepcidin. What specific membrane transporter does hepcidin inhibit?", c: "Ferroportin (Fpn)", i: ["Transferrin receptor", "DMT1", "Ferritin", "Ceruloplasmin"], r: "Hepcidin acts directly on Ferroportin (Fpn) channels located on duodenal enterocytes, hepatocytes, and splenic/tissue macrophages." },
+            { q: "A researcher is trying to isolate the single ancestral cell type that gives rise to all circulating blood cells. What is this cell called?", c: "Pluripotential Haematopoietic Stem Cell (PHSC)", i: ["Common Myeloid Progenitor (CMP)", "Common Lymphoid Progenitor (CLP)", "Proerythroblast", "Reticulocyte"], r: "All circulating blood cells begin their lives from a single ancestral cell type called the Pluripotential Haematopoietic Stem Cell (PHSC / Hemocytoblast)." },
+            { q: "Which specific cytokine is responsible for driving the differentiation of Eosinophils?", c: "IL-5", i: ["IL-3", "G-CSF", "M-CSF", "GM-CSF"], r: "Granulocyte Lineage: Neutrophil (G-CSF, SCF), Eosinophil (IL-5), and Basophil (IL-3)." },
+            { q: "A patient has a deficiency in Thrombopoietin (Tpo). Which blood cell lineage will be most directly affected?", c: "Megakaryocyte to Platelet", i: ["Erythroid to RBC", "Granulocyte to Neutrophil", "Monocyte to Macrophage", "Lymphoid to T-cell"], r: "Megakaryocyte Lineage: MEP -> Megakaryoblast -> Megakaryocyte (driven by Tpo) -> fragments into Platelets (Thrombocytes) (driven by Tpo)." },
+            { q: "Which cytokine is essential for the differentiation and proliferation of T-cells?", c: "IL-7 & IL-2", i: ["IL-4", "IL-15", "IL-5", "IL-3"], r: "T-Lymphocyte (T-cell): Driven by IL-7 & IL-2." },
+            { q: "A patient with hereditary spherocytosis has spherical RBCs instead of biconcave ones. What is the underlying structural defect?", c: "Loss of membrane surface area", i: ["Polymerization of deoxygenated HbS", "Cytoskeletal spectrin/protein 4.1 defect", "Precipitated ribosomal RNA", "Remnants of mitotic spindle"], r: "Spherocytosis: Spherical/globular RBCs instead of biconcave (loss of membrane surface area -> fragile and easily haemolyzed)." },
+            { q: "A patient with sickle cell anaemia has a mutation at position 6 of the beta chain. What specific amino acid substitution occurs?", c: "Valine substitutes glutamic acid", i: ["Lysine substitutes glutamic acid", "Glutamic acid substitutes valine", "Valine substitutes lysine", "Lysine substitutes valine"], r: "Haemoglobin S (HbS): alpha-chains are normal; beta-chains are abnormal (valine substitutes glutamic acid at position 6)." },
+            { q: "A patient with megaloblastic anaemia has impaired DNA synthesis. Which specific vitamin deficiency directly causes failure of nuclear maturation?", c: "Folic Acid", i: ["Vitamin C", "Vitamin B12", "Intrinsic Factor", "Copper"], r: "Folic Acid: Essential for DNA synthesis and cell maturation. Deficiency impairs DNA synthesis -> failure of nuclear maturation -> megaloblastic anaemia." },
+            { q: "Why does fetal haemoglobin (HbF) have a higher affinity for oxygen than adult haemoglobin (HbA)?", c: "Gamma-chains bind 2,3-BPG less avidly", i: ["Beta-chains bind 2,3-BPG more avidly", "HbF has four alpha chains", "HbF lacks a heme group", "HbF is found outside the RBC"], r: "HbF has a HIGHER affinity for oxygen than HbA (because gamma-chains bind 2,3-BPG less avidly, shifting the dissociation curve left)." },
+            { q: "A patient is given nitrites and develops cyanosis due to methemoglobinemia. What specific chemical change occurs in the haemoglobin?", c: "Ferrous (Fe2+) iron is oxidized to ferric (Fe3+)", i: ["Ferric (Fe3+) iron is reduced to ferrous (Fe2+)", "Carbon monoxide binds to heme", "Hydrogen sulfide binds irreversibly", "Globin chains are destroyed"], r: "Methaemoglobin (Ferrihaemoglobin): Hb iron oxidized from normal ferrous (Fe2+) -> ferric (Fe3+) state (nitrites, nitrates, sulfonamides)." },
+            { q: "A blood smear of a patient shows oval or elliptical RBCs due to a defect in protein 4.1. What is this condition called?", c: "Elliptocytosis", i: ["Spherocytosis", "Crenation", "Poikilocytosis", "Anisocytosis"], r: "Elliptocytosis: Oval or elliptical RBCs (cytoskeletal spectrin/protein 4.1 defect)." },
+            { q: "A patient with severe blood loss undergoes a bone marrow test. An increased number of which cells indicates the marrow is working overtime?", c: "Reticulocytes", i: ["Proerythroblasts", "Basophilic erythroblasts", "Polychromatophilic erythroblasts", "Orthochromatic erythroblasts"], r: "A sudden spike in reticulocytes (reticulocytosis) means your bone marrow is working overtime (e.g., after acute bleeding or haemolysis)." },
+            { q: "At which stage of erythropoiesis does haemoglobin FIRST appear?", c: "Polychromatophilic Erythroblast", i: ["Proerythroblast", "Basophilic Erythroblast", "Orthochromatic Erythroblast", "Reticulocyte"], r: "Polychromatophilic Erythroblast: 'POLYCHROMASIA' (stains both blue & pink); Haemoglobin FIRST appears." },
+            { q: "At which stage of erythropoiesis does the nucleus become pyknotic and get extruded from the cell?", c: "Orthochromatic Erythroblast / Normoblast", i: ["Basophilic Erythroblast", "Polychromatophilic Erythroblast", "Reticulocyte", "Mature Erythrocyte"], r: "Orthochromatic Erythroblast / Normoblast: PYKNOTIC (shrunken, dense) nucleus; extrusion/ejection of nucleus." },
+            { q: "A patient with pernicious anaemia has RBC inclusions that are thin reddish-violet loops representing remnants of the mitotic spindle. What are these?", c: "Cabot Rings", i: ["Howell-Jolly Bodies", "Punctate Basophilia", "Heinz Bodies", "Target Cells"], r: "Cabot Rings: Thin reddish-violet loops or figure-of-8 rings representing remnants of mitotic spindle/nuclear membrane." },
+            { q: "Why do mature RBCs rely purely on anaerobic glycolysis for ATP production?", c: "They lack mitochondria", i: ["They lack a nucleus", "They lack ribosomes", "They lack haemoglobin", "They lack carbonic anhydrase"], r: "RBCs lack a nucleus, mitochondria, and ribosomes (so they rely purely on anaerobic glycolysis for ATP and do not consume the O2 they carry)." },
+            { q: "Which cytoskeletal protein is anchored to Band 3 and glycophorin via ankyrin to maintain the biconcave shape of an RBC?", c: "Spectrin", i: ["Actin", "Myosin", "Tubulin", "Keratin"], r: "They possess a specialized elastic cytoskeleton made of actin and spectrin, anchored to transmembrane proteins (such as Band 3 and glycophorin via ankyrin)." },
+            { q: "During mid-trimester of gestation, which organ is the main site of RBC production?", c: "Liver", i: ["Yolk sac", "Spleen", "Bone marrow", "Lymph nodes"], r: "Mid-Trimester of Gestation (Hepatic Stage): The liver is the main production organ, assisted by the spleen and lymph nodes." },
+            { q: "How does the enzyme carbonic anhydrase facilitate CO2 transport in the blood?", c: "Converts CO2 and H2O to carbonic acid, which dissociates into bicarbonate", i: ["Binds CO2 directly to haemoglobin", "Converts CO2 to carbon monoxide", "Converts CO2 to urea in the liver", "Prevents CO2 from entering the RBC"], r: "Carbonic anhydrase catalyzes the reaction: CO2 + H2O ⇌ H2CO3 ⇌ H+ + HCO3-, allowing blood to carry massive amounts of CO2 as bicarbonate ions." },
+            { q: "A patient has macrocytes (larger RBCs) on their blood smear. Which of the following is a cause?", c: "Decreased osmotic pressure in blood", i: ["Increased osmotic pressure in blood", "Iron-deficiency anaemia", "Prolonged forced breathing", "Hereditary spherocytosis"], r: "Macrocytes (Larger RBCs): Seen in Megaloblastic anaemia, and Decreased osmotic pressure in blood (cell swelling)." },
+            { q: "A patient with a known defect in the NADH protective system is at risk for which abnormal haemoglobin derivative?", c: "Methaemoglobin", i: ["Carboxyhaemoglobin", "Sulfhaemoglobin", "Oxyhaemoglobin", "HbA1c"], r: "Methaemoglobin is counteracted by RBC NADH protective system: Diaphorase I (95%) & Diaphorase II (5%)." },
+            
+            // DIRECT RECALL (20 Questions)
+            { q: "Approximately how many blood cells are produced daily in the human body?", c: "200 billion", i: ["2 billion", "20 billion", "200 million", "2 trillion"], r: "Daily Output: About 200 billion blood cells are produced every single day!" },
+            { q: "What percentage of the body's total blood cells must be replaced every day?", c: "1%", i: ["10%", "0.1%", "5%", "50%"], r: "Turnover Rate: About 1% of the body's total blood cells must be replaced every day." },
+            { q: "What is the mean diameter of a normal RBC?", c: "7.8 µm", i: ["5.0 µm", "10.0 µm", "15.0 µm", "2.5 µm"], r: "Exact Dimensions: Mean Diameter: 7.8 µm." },
+            { q: "What is the lifespan of a normal red blood cell?", c: "120 days", i: ["60 days", "90 days", "180 days", "30 days"], r: "Lifespan: 120 days." },
+            { q: "Where are old and fragile RBCs primarily destroyed?", c: "Spleen", i: ["Liver", "Bone marrow", "Kidneys", "Lungs"], r: "Old/fragile RBCs are destroyed by the Reticuloendothelial System (RES) — specifically macrophages in the spleen (the 'graveyard of RBCs')." },
+            { q: "During haemoglobin breakdown, what does the heme molecule split into?", c: "Iron and Protoporphyrin", i: ["Globin and Iron", "Biliverdin and Bilirubin", "Amino acids and Bilirubin", "Transferrin and Ferritin"], r: "Heme splits into Iron (Fe) + Protoporphyrin." },
+            { q: "What specific protein transports iron in the blood?", c: "Transferrin", i: ["Ferritin", "Albumin", "Haptoglobin", "Hemopexin"], r: "Iron (Fe) is transported in blood by Transferrin." },
+            { q: "What protein stores iron in the liver and tissues?", c: "Ferritin", i: ["Transferrin", "Albumin", "Hemosiderin", "Ceruloplasmin"], r: "Iron (Fe) is stored as Ferritin (or haemosiderin)." },
+            { q: "What is the normal total amount of iron in an adult body?", c: "~4 grams", i: ["~1 gram", "~10 grams", "~500 mg", "~2 grams"], r: "Normal Value & Distribution of Body Iron (Total = ~4 grams!)." },
+            { q: "What percentage of total body iron is found in haemoglobin?", c: "65% to 68%", i: ["25% to 30%", "4%", "1%", "0.1%"], r: "In Haemoglobin: 65% to 68%." },
+            { q: "How much dietary iron is absorbed daily?", c: "1-2 mg", i: ["10-20 mg", "20-25 mg", "5-10 mg", "0.5 mg"], r: "Absorption: Only 1–2 mg/day is absorbed in the duodenum." },
+            { q: "How much iron is recycled daily by splenic and tissue macrophages?", c: "20-25 mg", i: ["1-2 mg", "10-20 mg", "50-60 mg", "5-10 mg"], r: "Macrophage Recycling (The Main Supply!): Splenic and other tissue macrophages recycle 20–25 mg/day of iron." },
+            { q: "What is the approximate molecular weight of Haemoglobin?", c: "68,000", i: ["16,000", "34,000", "100,000", "50,000"], r: "Molecular Weight: 68,000 (each of the 4 chains weighs ~16,000)." },
+            { q: "What is the globin chain structure of normal fetal haemoglobin (HbF)?", c: "2 alpha-chains and 2 gamma-chains", i: ["2 alpha-chains and 2 beta-chains", "4 beta-chains", "4 gamma-chains", "2 beta-chains and 2 gamma-chains"], r: "Fetal Haemoglobin (HbF): Globin consists of 2 alpha-chains and 2 gamma-chains (alpha2gamma2)." },
+            { q: "Which organ is the primary source of erythropoietin (EPO) production in adults?", c: "Kidneys", i: ["Liver", "Spleen", "Bone marrow", "Lungs"], r: "Site of Production: ~90% is secreted by peritubular cells of the kidneys." },
+            { q: "Which specific cell type secretes intrinsic factor?", c: "Gastric parietal cells", i: ["Gastric chief cells", "Intestinal goblet cells", "Hepatic cells", "Renal tubular cells"], r: "Intrinsic Factor of Castle: Glycoprotein secreted by gastric parietal cells." },
+            { q: "In the chemical synthesis of haemoglobin, what is formed by the combination of 2 Succinyl-CoA and 2 Glycine?", c: "Pyrrole", i: ["Protoporphyrin IX", "Heme", "Globin chain", "HbA"], r: "2 Succinyl-CoA + 2 Glycine -> Pyrrole molecule." },
+            { q: "In the chemical synthesis of haemoglobin, how many pyrrole molecules combine to form Protoporphyrin IX?", c: "4", i: ["2", "8", "6", "1"], r: "4 Pyrroles -> Protoporphyrin IX." },
+            { q: "What is the normal level of Methaemoglobin in the blood?", c: "<3%", i: ["3%-5%", "10%-15%", "0%", ">5%"], r: "Methaemoglobin (Ferrihaemoglobin) normal level: <3%." },
+            { q: "Which liver hormone regulates iron export by binding to Ferroportin?", c: "Hepcidin", i: ["Heparin", "Erythropoietin", "Transferrin", "Ferritin"], r: "Hepcidin (The Master Iron Hormone) is secreted by hepatocytes and binds Ferroportin, triggering its breakdown." }
+        ];
+
+        let candidateID = ""; 
+        let candidateDept = ""; 
+        let questions = []; 
+        let currentQ = 0; 
+        let answers = {}; 
+        let flagged = {}; 
+        let timeLeft = TOTAL_TIME_SECONDS; 
+        let isSubmitted = false; 
+        let timerInterval;
+        let examStartTime = 0;
+        const appDiv = document.getElementById('app');
+
+        window.addEventListener('beforeunload', (e) => {
+            if (!isSubmitted && candidateID && timeLeft > 0) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        const icons = {
+            user: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            book: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /></svg>`,
+            clock: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            check: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>`,
+            flag: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" /></svg>`,
+            flagSolid: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd" /></svg>`
+        };
+
+        const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+
+        function getActiveStateKey(id) { return `tlt_active_exam_${EXAM_KEY}_${id}`; }
+
+        function saveActiveState() {
+            if (!candidateID || isSubmitted) return;
+            const state = { candidateID, candidateDept, questions, currentQ, answers, flagged, examStartTime, totalTime: TOTAL_TIME_SECONDS };
+            localStorage.setItem(getActiveStateKey(candidateID), JSON.stringify(state));
+        }
+
+        function clearActiveState() {
+            if (candidateID) localStorage.removeItem(getActiveStateKey(candidateID));
+        }
+
+        function initApp() {
+            const rawSession = localStorage.getItem('tlt_session');
+            let sessionID = "";
+            if (rawSession) { try { sessionID = JSON.parse(rawSession).id || ""; } catch(e) {} }
+
+            if (sessionID) {
+                const activeStateRaw = localStorage.getItem(getActiveStateKey(sessionID));
+                if (activeStateRaw) {
+                    try {
+                        const state = JSON.parse(activeStateRaw);
+                        const elapsed = Math.floor((Date.now() - state.examStartTime) / 1000);
+                        const remaining = state.totalTime - elapsed;
+
+                        if (remaining > 0) {
+                            candidateID = state.candidateID; candidateDept = state.candidateDept;
+                            questions = state.questions; currentQ = state.currentQ || 0;
+                            answers = state.answers || {}; flagged = state.flagged || {};
+                            timeLeft = remaining; examStartTime = state.examStartTime;
+                            startTimer(); renderExam(); return;
+                        } else {
+                            candidateID = state.candidateID; candidateDept = state.candidateDept;
+                            questions = state.questions; answers = state.answers || {}; 
+                            flagged = state.flagged || {}; timeLeft = 0;
+                            clearActiveState(); submitQuiz(); return;
+                        }
+                    } catch(e) {}
+                }
+            }
+
+            renderLogin();
+            if (sessionID) {
+                const idField = document.getElementById('cand-id');
+                if (idField) { idField.value = sessionID; validateInput(); }
+            }
+        }
+
+        function validateInput() {
+            const idInput = document.getElementById('cand-id').value.trim().toUpperCase();
+            const dInput = document.getElementById('cand-dept').value.trim();
+            const btn = document.getElementById('start-btn');
+            const errorMsg = document.getElementById('id-error');
+            const isValidId = /^TLT260(59\d{2}|60\d{2}|6100)$/.test(idInput);
+            
+            if (idInput !== "" && !isValidId) errorMsg.classList.remove('opacity-0');
+            else errorMsg.classList.add('opacity-0');
+
+            if (isValidId && dInput) { 
+                btn.disabled = false; 
+                btn.className = "w-full py-3.5 mt-2 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-900/50 transition-all active:scale-[0.98]"; 
+            } else { 
+                btn.disabled = true; 
+                btn.className = "w-full py-3.5 mt-2 rounded-xl font-semibold text-slate-500 bg-slate-800 cursor-not-allowed transition-all"; 
+            }
+        }
+
+        function startExam() {
+            candidateID = document.getElementById('cand-id').value.trim().toUpperCase(); 
+            candidateDept = document.getElementById('cand-dept').value.trim();
+            localStorage.setItem('tlt_session', JSON.stringify({ id: candidateID, timestamp: Date.now() }));
+
+            questions = rawQuestions.sort(() => Math.random() - 0.5).map(q => { 
+                const opts = [q.c, ...q.i].sort(() => Math.random() - 0.5); 
+                return { ...q, options: opts }; 
+            });
+
+            examStartTime = Date.now(); timeLeft = TOTAL_TIME_SECONDS;
+            saveActiveState(); startTimer(); renderExam();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+                timeLeft = TOTAL_TIME_SECONDS - elapsed;
+
+                if (timeLeft > 0 && !isSubmitted) { 
+                    const display = document.getElementById('timer-display');
+                    if (display) { 
+                        display.innerText = formatTime(timeLeft); 
+                        if (timeLeft < 300) display.parentElement.classList.add('text-red-400', 'animate-pulse'); 
+                    }
+                } else if (timeLeft <= 0 && !isSubmitted) {
+                    clearInterval(timerInterval); submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function renderLogin() {
+            const timeInMinutes = Math.floor(TOTAL_TIME_SECONDS / 60);
+            appDiv.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-full p-8 md:p-12">
+                    <div class="w-16 h-16 bg-blue-900/50 text-blue-400 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-blue-800/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-900/30 px-3 py-1 rounded border border-emerald-800/30 mb-3">${EXAM_SUBJECT}</span>
+                    <h1 class="text-3xl font-bold text-white tracking-tight text-center mb-2">${EXAM_TOPIC}</h1>
+                    <p class="text-slate-400 text-center mb-8 max-w-sm">Enter details to proceed. You have <strong>${timeInMinutes} minutes</strong> for <strong>${rawQuestions.length} questions</strong>.</p>
+                    <div class="w-full max-w-md space-y-4">
+                        <form onsubmit="event.preventDefault(); if(!document.getElementById('start-btn').disabled) startExam();" class="w-full">
+                            <div class="relative mb-4">${icons.user}<input type="text" id="cand-id" name="tlt_exam_cand_id" autocomplete="username" oninput="validateInput()" class="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:bg-slate-900 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 outline-none transition-all text-white placeholder:text-slate-600 font-mono uppercase" placeholder="ID (e.g. TLT2605900)"><p id="id-error" class="text-xs text-red-400 mt-1.5 font-medium ml-1 opacity-0 transition-opacity">Access Denied. ID not in registry.</p></div>
+                            <div class="relative">${icons.book}<input type="text" id="cand-dept" oninput="validateInput()" class="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:bg-slate-900 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 outline-none transition-all text-white placeholder:text-slate-600" placeholder="Department / Course"></div>
+                            <button type="submit" id="start-btn" disabled class="w-full py-3.5 mt-6 rounded-xl font-semibold text-slate-500 bg-slate-800 cursor-not-allowed transition-all">Start Assessment</button>
+                        </form>
+                    </div>
+                </div>`;
+        }
+
+        function renderExam() {
+            let savedScroll = 0;
+            const existingGrid = document.getElementById('q-nav-grid');
+            if (existingGrid) savedScroll = existingGrid.scrollLeft;
+
+            const q = questions[currentQ]; 
+            const hasAnsweredAll = Object.keys(answers).length === questions.length; 
+            const progressPct = (Object.keys(answers).length / questions.length) * 100;
+            const isFlagged = flagged[currentQ] || false;
+            
+            let gridHTML = `<div id="q-nav-grid" class="flex gap-2 overflow-x-auto pb-3 custom-scroll mb-6">`;
+            questions.forEach((_, idx) => {
+                const isAns = answers[idx] !== undefined; 
+                const isCurr = idx === currentQ;
+                const isF = flagged[idx];
+                let btnClass = "min-w-[36px] h-9 rounded-lg font-medium text-xs flex items-center justify-center transition-all flex-shrink-0 cursor-pointer ";
+                if (isCurr && isAns) btnClass += "bg-emerald-600 text-white shadow-md shadow-emerald-500/30";
+                else if (isCurr) btnClass += "border-2 border-emerald-500 text-emerald-400 bg-emerald-950/50";
+                else if (isF) btnClass += "bg-yellow-900/50 text-yellow-400 border border-yellow-700/50 hover:bg-yellow-900";
+                else if (isAns) btnClass += "bg-slate-800 text-slate-200 hover:bg-slate-700";
+                else btnClass += "bg-slate-950 text-slate-500 border border-slate-800 hover:border-slate-700 hover:text-slate-300";
+                gridHTML += `<div id="q-btn-${idx}" onclick="jumpToQ(${idx})" class="${btnClass}">${idx + 1}</div>`;
+            }); 
+            gridHTML += `</div>`;
+
+            let optionsHTML = `<div class="space-y-3 mt-6">`;
+            q.options.forEach((opt, idx) => {
+                const isSelected = answers[currentQ] === opt;
+                optionsHTML += `<button onclick="selectOption(${idx})" class="option-btn w-full text-left p-4 rounded-xl border-2 ${isSelected ? 'border-emerald-500 bg-emerald-950/40' : 'border-slate-800 bg-slate-950/50 hover:border-slate-700 hover:bg-slate-900'}">
+                    <div class="flex items-start gap-4">
+                        <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center mt-0.5 flex-shrink-0 font-bold text-xs ${isSelected ? 'border-emerald-500 bg-emerald-600 text-white' : 'border-slate-700 text-slate-500'}">${optionLetters[idx]}</div>
+                        <span class="text-slate-200 text-base leading-relaxed ${isSelected ? 'font-medium text-white' : ''}">${opt}</span>
+                    </div>
+                </button>`;
+            }); 
+            optionsHTML += `</div>`;
+
+            appDiv.innerHTML = `
+                <div class="bg-slate-950 text-white px-6 py-4 flex justify-between items-center flex-wrap gap-4 border-b border-slate-800">
+                    <div class="flex-1 min-w-0">
+                        <span class="text-[11px] font-bold text-emerald-400 uppercase tracking-widest">${EXAM_SUBJECT}</span>
+                        <h2 class="text-sm font-bold text-slate-200">${EXAM_TOPIC}</h2>
+                        <div class="text-xs mt-1 font-mono text-slate-400 truncate">${candidateID} <span class="text-slate-600 mx-1">•</span> <span class="font-sans">${candidateDept}</span></div>
+                    </div>
+                    <div class="flex items-center gap-4 shrink-0">
+                        <button onclick="toggleFlag()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border ${isFlagged ? 'bg-yellow-900/40 border-yellow-700/50 text-yellow-400' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'} transition-colors text-xs font-semibold">
+                            ${isFlagged ? icons.flagSolid : icons.flag} ${isFlagged ? 'Flagged' : 'Flag for Review'}
+                        </button>
+                        <div class="flex items-center gap-2 bg-slate-900 px-4 py-2 rounded-lg border border-slate-800 font-mono text-lg font-bold text-emerald-400 shadow-inner">${icons.clock}<span id="timer-display">${formatTime(Math.max(0, timeLeft))}</span></div>
+                    </div>
+                </div>
+                <div class="h-1 w-full bg-slate-950"><div class="h-full bg-emerald-500 transition-all duration-300" style="width: ${progressPct}%"></div></div>
+                <div class="p-6 md:p-8 flex-1 flex flex-col">
+                    ${gridHTML}
+                    <div class="flex-1"><div class="flex items-start gap-4 mb-2"><span class="text-4xl font-black text-slate-700">${currentQ + 1}</span><h2 class="text-xl md:text-2xl font-semibold text-white leading-snug mt-1">${q.q}</h2></div>${optionsHTML}</div>
+                    <div class="mt-10 flex justify-between items-center"><button onclick="changeQ(-1)" class="px-6 py-3 rounded-xl font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed" ${currentQ === 0 ? 'disabled' : ''}>← Previous</button>${hasAnsweredAll || currentQ === questions.length - 1 ? `<button onclick="submitQuiz()" class="px-8 py-3 rounded-xl font-bold text-white bg-green-600 hover:bg-green-500 shadow-lg shadow-green-900/30 transition-all active:scale-95">Submit Exam</button>` : `<button onclick="changeQ(1)" class="px-8 py-3 rounded-xl font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors shadow-md active:scale-95">Next →</button>`}</div>
+                </div>`;
+
+            const newGrid = document.getElementById('q-nav-grid');
+            if (newGrid) {
+                newGrid.scrollLeft = savedScroll;
+                const activeBtn = document.getElementById(`q-btn-${currentQ}`);
+                if (activeBtn) {
+                    const gridRect = newGrid.getBoundingClientRect();
+                    const btnRect = activeBtn.getBoundingClientRect();
+                    if (btnRect.left < gridRect.left || btnRect.right > gridRect.right) {
+                        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                }
+            }
+        }
+
+        async function submitQuiz() {
+            isSubmitted = true; clearInterval(timerInterval); clearActiveState();
+
+            appDiv.innerHTML = `<div class="flex flex-col items-center justify-center h-full p-12"><div class="w-12 h-12 border-4 border-slate-800 border-t-emerald-500 rounded-full animate-spin mb-4"></div><p class="text-slate-400 font-medium animate-pulse">Calculating score & transmitting verification...</p></div>`;
+            
+            const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+            const timeSpentSeconds = Math.min(TOTAL_TIME_SECONDS, elapsed > 0 ? elapsed : TOTAL_TIME_SECONDS - timeLeft); 
+            
+            let score = 0;
+            questions.forEach((q, index) => { if (answers[index] === q.c) score++; });
+            const percentage = Math.round((score / questions.length) * 100); 
+            let emailStatus = "";
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString();
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            const newRecord = { examTitle: EXAM_TOPIC, subject: EXAM_SUBJECT, score, total: questions.length, percent: percentage, date: dateStr, time: timeStr };
+
+            try {
+                const storageKey = 'tlt_score_history_' + candidateID;
+                const existingHistory = JSON.parse(localStorage.getItem(storageKey) || "[]");
+                existingHistory.unshift(newRecord);
+                localStorage.setItem(storageKey, JSON.stringify(existingHistory));
+            } catch(e) {}
+
+            if (WEB3FORMS_ACCESS_KEY) {
+                try {
+                    const response = await fetch('https://api.web3forms.com/submit', { 
+                        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, 
+                        body: JSON.stringify({ access_key: WEB3FORMS_ACCESS_KEY, name: candidateID, email: "system@mockexam.com", subject: `Exam Result: ${candidateID} - ${percentage}% (${EXAM_TOPIC})`, from_name: "Mock Exam Portal", Subject: EXAM_SUBJECT, Topic: EXAM_TOPIC, Candidate_ID: candidateID, Department: candidateDept, Score: `${score} out of ${questions.length} (${percentage}%)`, Time_Spent: formatTime(timeSpentSeconds) }) 
+                    });
+                    if (response.status === 200) { emailStatus = `<div class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-green-950/60 text-green-400 text-sm font-semibold rounded-full border border-green-800/60">${icons.check} Result verified & logged</div>`; } else { throw new Error("Failed"); }
+                } catch (e) { emailStatus = `<div class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-red-950/60 text-red-400 text-sm font-semibold rounded-full border border-red-800/60">${icons.x} Verification offline. Saved locally.</div>`; }
+            } 
+            renderResults(score, percentage, emailStatus, dateStr, timeStr);
+        }
+
+        let currentResultFilter = 'all';
+
+        function renderResults(score, percentage, emailStatus, dateStr, timeStr) {
+            const strokeColor = percentage >= 70 ? '#22c55e' : percentage >= 50 ? '#f59e0b' : '#ef4444';
+            
+            appDiv.innerHTML = `
+                <div class="bg-slate-950 text-white p-6 md:p-8 text-center border-b border-slate-800">
+                    <span class="inline-block text-[11px] font-bold tracking-widest uppercase bg-emerald-900/40 text-emerald-400 border border-emerald-800/50 px-3 py-1 rounded mb-2">${EXAM_SUBJECT}</span>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">${EXAM_TOPIC}</h1>
+                    <div class="flex justify-center items-center gap-4 mt-3 pt-3 border-t border-slate-800/80 font-mono text-xs text-slate-400">
+                        <span class="text-emerald-400 font-bold">${candidateID}</span> <span class="text-slate-600">•</span> <span class="text-slate-300 font-sans">${candidateDept}</span> <span class="text-slate-600">•</span> <span>${dateStr} ${timeStr}</span>
+                    </div>
+                </div>
+
+                <div class="p-6 md:p-8 text-center border-b border-slate-800">
+                    <div class="relative w-40 h-40 mx-auto mb-2">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle" stroke="${strokeColor}" stroke-dasharray="${percentage}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <text x="18" y="21" class="percentage">${percentage}%</text>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-black text-white mb-2">${score} / ${questions.length} Correct</h2>
+                    <p class="text-xs text-slate-400 mb-6 uppercase tracking-wider font-semibold">${percentage >= 70 ? 'Distinction Standard' : percentage >= 50 ? 'Pass Standard' : 'Requires Revision'}</p>
+                    <div class="flex justify-center">
+                        <a href="index.html" class="inline-flex items-center justify-center px-8 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition-all text-sm shadow-lg shadow-emerald-900/30 active:scale-95">Return to Dashboard</a>
+                    </div>
+                    ${emailStatus}
+                </div>
+
+                <div class="p-6 md:p-10 bg-slate-950 flex-1">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                        <h3 class="text-lg font-bold text-white">Question Analysis</h3>
+                        <div class="flex gap-2 bg-slate-900 p-1 rounded-lg border border-slate-800 overflow-x-auto custom-scroll w-full md:w-auto">
+                            <button onclick="setResultFilter('all')" id="filter-btn-all" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-emerald-600 text-white whitespace-nowrap">All</button>
+                            <button onclick="setResultFilter('correct')" id="filter-btn-correct" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Correct</button>
+                            <button onclick="setResultFilter('incorrect')" id="filter-btn-incorrect" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Incorrect</button>
+                            <button onclick="setResultFilter('answered')" id="filter-btn-answered" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Answered</button>
+                            <button onclick="setResultFilter('unanswered')" id="filter-btn-unanswered" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Unanswered</button>
+                        </div>
+                    </div>
+                    <div id="results-container" class="space-y-6"></div>
+                </div>
+            `;
+            currentResultFilter = 'all';
+            renderResultQuestions();
+        }
+
+        function setResultFilter(filter) {
+            currentResultFilter = filter;
+            ['all', 'correct', 'incorrect', 'answered', 'unanswered'].forEach(f => {
+                const btn = document.getElementById(`filter-btn-${f}`);
+                if (f === filter) btn.className = "px-3 py-1.5 text-xs font-semibold rounded-md bg-emerald-600 text-white whitespace-nowrap";
+                else btn.className = "px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap";
+            });
+            renderResultQuestions();
+        }
+
+        function renderResultQuestions() {
+            const container = document.getElementById('results-container');
+            container.innerHTML = '';
+            let count = 0;
+
+            questions.forEach((q, index) => {
+                const userAns = answers[index]; 
+                const isCorrect = userAns === q.c;
+                const isAnswered = userAns !== undefined;
+                
+                if (currentResultFilter === 'correct' && !isCorrect) return;
+                if (currentResultFilter === 'incorrect' && (isCorrect || !isAnswered)) return;
+                if (currentResultFilter === 'answered' && !isAnswered) return;
+                if (currentResultFilter === 'unanswered' && isAnswered) return;
+
+                count++;
+                const icon = isCorrect ? `<div class="w-8 h-8 rounded-full bg-green-950 text-green-400 flex items-center justify-center flex-shrink-0 mt-0.5 border border-green-800">${icons.check}</div>` : `<div class="w-8 h-8 rounded-full bg-red-950 text-red-400 flex items-center justify-center flex-shrink-0 mt-0.5 border border-red-800">${icons.x}</div>`;
+                
+                container.innerHTML += `<div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-sm flex gap-4">${icon}<div class="flex-1"><p class="font-semibold text-white text-base md:text-lg mb-4 leading-snug"><span class="text-slate-500 font-bold mr-2">${index + 1}.</span>${q.q}</p><div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4"><div class="bg-slate-950 p-3 rounded-lg border border-slate-800"><span class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Your Answer</span><span class="${isCorrect ? 'text-green-400' : 'text-red-400 line-through'} font-medium">${userAns || 'Not Answered'}</span></div>${!isCorrect ? `<div class="bg-green-950/40 p-3 rounded-lg border border-green-900/50"><span class="block text-xs font-bold text-green-500 uppercase tracking-wider mb-1">Correct Answer</span><span class="text-green-300 font-medium">${q.c}</span></div>` : ''}</div><div class="bg-emerald-950/30 p-4 rounded-xl border border-emerald-900/40"><span class="flex items-center gap-2 font-bold text-emerald-400 text-xs uppercase tracking-wider mb-2">Rationale</span><p class="text-sm text-slate-300 leading-relaxed">${q.r}</p></div></div></div>`;
+            });
+
+            if (count === 0) {
+                container.innerHTML = `<p class="text-slate-500 text-center py-8">No questions match this filter.</p>`;
+            }
+        }
+
+        function formatTime(seconds) { 
+            const m = Math.floor(seconds / 60).toString().padStart(2, '0'); 
+            const s = (seconds % 60).toString().padStart(2, '0'); 
+            return `${m}:${s}`; 
+        }
+
+        window.selectOption = function(idx) { 
+            if (isSubmitted) return; 
+            answers[currentQ] = questions[currentQ].options[idx]; 
+            saveActiveState(); renderExam(); 
+        }
+        window.changeQ = function(delta) { 
+            if (isSubmitted) return; 
+            const newQ = currentQ + delta; 
+            if (newQ >= 0 && newQ < questions.length) { 
+                currentQ = newQ; saveActiveState(); renderExam(); 
+            } 
+        }
+        window.jumpToQ = function(idx) { 
+            if (isSubmitted) return; 
+            currentQ = idx; saveActiveState(); renderExam(); 
+        }
+        window.toggleFlag = function() {
+            if (isSubmitted) return;
+            flagged[currentQ] = !flagged[currentQ];
+            saveActiveState(); renderExam();
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
