@@ -134,6 +134,11 @@
                 file: 'back of the body.html', color: 'blue' 
             },
             { 
+                id: 'glenohumeral', title: 'ANATOMY - THE GLENOHUMERAL JOINT', desc: '50 Questions • 30 mins', 
+                subject: 'Anatomy', sub: 'Gross Anatomy', topic: 'Upper Limb', 
+                file: 'glenohumeral.html', color: 'blue' 
+            },
+            { 
                 id: 'intro_lowerlimb', title: 'ANATOMY - INTRO TO LOWER LIMB', desc: '45 Questions • 30 mins', 
                 subject: 'Anatomy', sub: 'Gross Anatomy', topic: 'Lower Limb', 
                 file: 'intro_lowerlimb.html', color: 'blue' 
@@ -267,6 +272,7 @@
                     localStorage.removeItem(`tlt_active_exam_frontthigh_ll_${id}`);
                     localStorage.removeItem(`tlt_active_exam_medialthigh_ll_${id}`);
                     localStorage.removeItem(`tlt_active_exam_haem_eryth_iron_${id}`);
+                    localStorage.removeItem(`tlt_active_exam_glenohumeral_${id}`);
                     localStorage.removeItem(`tlt_active_exam_amino_acids_${id}`);
                 } catch(e) {}
             }
