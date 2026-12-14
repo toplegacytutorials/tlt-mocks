@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANATOMY - CUT INNER, DERM, VEN, LYMPH DRAINAGE | TLT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .circular-chart { display: block; margin: 0 auto; max-width: 80%; max-height: 190px; }
+        .circle-bg { fill: none; stroke: #1e293b; stroke-width: 3.8; }
+        .circle { fill: none; stroke-width: 3.8; stroke-linecap: round; animation: progress 1.2s ease-out forwards; }
+        @keyframes progress { 0% { stroke-dasharray: 0 100; } }
+        .percentage { fill: #f8fafc; font-size: 0.6em; text-anchor: middle; font-weight: 700; }
+        .custom-scroll::-webkit-scrollbar { height: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #020617; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .option-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+
+    <div id="app" class="w-full max-w-4xl bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 overflow-hidden min-h-[600px] flex flex-col relative">
+        <!-- Assessment Injected Here -->
+    </div>
+
+    <script>
+        const EXAM_KEY = "cut_inn";
+        const EXAM_SUBJECT = "Anatomy";
+        const EXAM_TOPIC = "ANATOMY - CUT INNER, DERM, VEN, LYMPH DRAINAGE";
+        const TOTAL_TIME_SECONDS = 1800; // 30 minutes
+        const WEB3FORMS_ACCESS_KEY = "a9cd9997-29c3-486f-9667-bb01dfdb0375";
+
+        const rawQuestions = [
+            // UNIBEN-STYLE & CLINICAL VIGNETTES (30 Questions)
+            { q: "During axillary lymph node clearance for breast cancer, a nerve traversing the axilla and communicating with the medial cutaneous nerve of the arm is injured, causing numbness along the axilla and upper medial arm. Which nerve is this?", c: "Intercostobrachial Nerve (T2)", i: ["Inferior Lateral Cutaneous Nerve of Arm", "Medial Cutaneous Nerve of Arm", "Posterior Cutaneous Nerve of Arm", "Superior Lateral Cutaneous Nerve of Arm"], r: "Intercostobrachial Nerve (T2): Represents the lateral cutaneous branch of the 2nd intercostal nerve. It traverses the axilla, communicates with the medial cutaneous nerve of the arm, and is commonly injured during axillary lymph node clearance." },
+            { q: "A patient with carpal tunnel syndrome experiences numbness in the lateral 3.5 digits but has normal sensation over the central palm. What is the anatomical explanation for this sparing?", c: "The palmar cutaneous branch arises proximal to the wrist and passes superficial to the flexor retinaculum", i: ["The palmar cutaneous branch arises distal to the carpal tunnel", "The ulnar nerve supplies the central palm via Guyon's canal", "The radial nerve supplies the central palm superficially", "The digital nerves bypass the flexor retinaculum"], r: "The palmar cutaneous branches of both the median nerve and ulnar nerve arise proximal to the wrist and pass superficial to the flexor retinaculum (and Guyon's canal). Consequently, carpal tunnel syndrome spares sensation over the central palm while affecting the palmar lateral 3.5 digits (including their dorsal nail beds)." },
+            { q: "In carpal tunnel syndrome, which specific regions are affected by sensory loss due to median nerve compression?", c: "Lateral 3.5 digits including their dorsal nail beds", i: ["Medial 1.5 digits and medial palm", "Lateral dorsum of hand and lateral 2.5 digits", "Central palm and medial forearm", "Ring and little fingers only"], r: "Carpal tunnel syndrome spares sensation over the central palm while affecting the palmar lateral 3.5 digits (including their dorsal nail beds)." },
+            { q: "A patient complains of numbness over the middle finger. Which spinal nerve root (dermatome) is most likely affected?", c: "C7", i: ["C5", "C6", "C8", "T1"], r: "C7: Skin over the middle finger." },
+            { q: "A patient has sensory loss over the lateral forearm and thumb. Which dermatome is primarily involved?", c: "C6", i: ["C5", "C7", "C8", "T1"], r: "C6: Skin over the lateral forearm, thumb, and index finger." },
+            { q: "A patient presents with numbness over the medial aspect of the arm. Which dermatome corresponds to this area?", c: "T1", i: ["C5", "C6", "C7", "C8"], r: "T1: Skin over the medial arm." },
+            { q: "A clinician is testing the T2 dermatome. Which specific area should be assessed for sensory loss?", c: "Axilla", i: ["Medial arm", "Lateral arm over deltoid", "Medial forearm", "Middle finger"], r: "T2: Skin over the axilla." },
+            { q: "Which clinical landmark is specifically used to isolate the C6 nerve root during a neurological sensory exam?", c: "Palmar tip of thumb", i: ["Lateral arm over lower deltoid", "Palmar tip of middle finger", "Palmar tip of little finger", "Medial side of antecubital fossa"], r: "Key Root Testing Landmarks: C6 (palmar tip of thumb)." },
+            { q: "Which clinical landmark is specifically used to isolate the C8 nerve root?", c: "Palmar tip of little finger", i: ["Palmar tip of thumb", "Palmar tip of middle finger", "Medial side of antecubital fossa", "Lateral arm over lower deltoid"], r: "Key Root Testing Landmarks: C8 (palmar tip of little finger)." },
+            { q: "Why do non-adjacent dermatomes such as C5/C6 and T1/T2 meet directly along the ventral and dorsal axial lines without overlap?", c: "Because C7 is drawn distally toward the middle digit during embryological limb bud rotation", i: ["Because C7 is absent in most individuals", "Because C5/C6 rotate medially while T1/T2 rotate laterally", "Because axial lines represent areas of complete nerve degeneration", "Because the brachial plexus separates C7 from the limb"], r: "During embryological limb bud rotation, C5-C6 align along the preaxial (lateral) border and C8-T1 align along the postaxial (medial) border. Because C7 is drawn distally toward the middle digit, non-adjacent dermatomes (such as C5/C6 and T1/T2) meet directly along the ventral and dorsal axial lines without overlap." },
+            { q: "During venipuncture at the cubital fossa, the needle penetrates the median cubital vein. Which structure lies immediately deep to it and protects the underlying brachial artery and median nerve?", c: "Bicipital aponeurosis (lacertus fibrosus)", i: ["Biceps brachii tendon", "Brachialis muscle", "Deep brachial fascia", "Pronator teres"], r: "The median cubital vein lies directly superficial to the bicipital aponeurosis (lacertus fibrosus), which acts as a protective fibrous shield separating the needle from the underlying brachial artery and median nerve." },
+            { q: "A surgeon needs to insert a cardiac pacemaker lead via venous cutdown. Which vein and anatomical region are most appropriate?", c: "Cephalic vein in the deltopectoral groove", i: ["Basilic vein in the middle of the arm", "Median cubital vein in the cubital fossa", "Axillary vein in the axilla", "Median antebrachial vein in the forearm"], r: "The cephalic vein in the deltopectoral groove is frequently used for venous cutdown to insert cardiac pacemaker or defibrillator leads." },
+            { q: "A patient with end-stage renal disease requires an arteriovenous (AV) fistula for hemodialysis. Which veins are surgically anastomosed to the radial or brachial arteries?", c: "Cephalic and basilic veins", i: ["Median cubital and median antebrachial veins", "Axillary and subclavian veins", "Brachial and ulnar veins", "Radial and intercapitular veins"], r: "The cephalic and basilic veins are surgically anastomosed to the radial or brachial arteries to create arteriovenous (AV) fistulas for hemodialysis." },
+            { q: "Why does gripping objects with the palm not obstruct palmar venous return?", c: "Blood from the palm drains predominantly into the dorsal venous arch via intercapitular veins", i: ["Palmar veins are protected by the palmar aponeurosis", "Palmar blood drains directly into the cephalic vein", "Palmar veins have no valves and drain by gravity", "Venae comitantes in the palm propel blood independently"], r: "Blood from the palm drains predominantly into the dorsal venous arch (via intercapitular veins) so that gripping objects with the palm does not obstruct venous return." },
+            { q: "In an M-shaped venous pattern of the cubital fossa, what specific structural feature is absent?", c: "A single horizontal median cubital trunk", i: ["The cephalic vein", "The basilic vein", "The median antebrachial vein", "The deep communicating vein"], r: "In the M-shaped pattern, the median vein of the forearm bifurcates in the cubital fossa into a median cephalic vein and a median basilic vein, eliminating a single horizontal median cubital trunk." },
+            { q: "Why are venae comitantes particularly effective at assisting venous return in the upper limb?", c: "Every arterial pulse compresses the adjacent veins in a shared sheath, propelling blood proximally", i: ["They have no valves and allow bidirectional flow", "They are located superficial to the deep fascia", "They drain directly into the right atrium", "They possess smooth muscle walls that contract rhythmically"], r: "Because venae comitantes share a common vascular sheath with the artery and contain numerous valves, every arterial pulse compresses the adjacent veins and propels blood proximally toward the heart." },
+            { q: "The axillary vein is formed by the union of which two venous structures?", c: "Basilic Vein and paired Brachial Venae Comitantes", i: ["Cephalic Vein and Subclavian Vein", "Median Cubital Vein and Cephalic Vein", "Radial and Ulnar Veins", "Basilic Vein and Cephalic Vein"], r: "Axillary Vein: Formed by the union of the Basilic Vein and the paired Brachial Venae Comitantes." },
+            { q: "At which anatomical landmark does the axillary vein become the subclavian vein?", c: "Lateral border of the first rib", i: ["Inferior border of the teres major", "Medial border of the first rib", "Clavicle", "Deltopectoral triangle"], r: "The Axillary Vein becomes the Subclavian Vein at the lateral border of the first rib." },
+            { q: "Which of the following correctly describes the anatomical relationship of the axillary vein to the axillary artery and axillary sheath?", c: "Lies medial to the axillary artery and is NOT enclosed within the axillary sheath", i: ["Lies lateral to the axillary artery and is enclosed within the axillary sheath", "Lies medial to the axillary artery and is enclosed within the axillary sheath", "Lies posterior to the axillary artery and is enclosed within the axillary sheath", "Lies anterior to the axillary artery and is NOT enclosed within the axillary sheath"], r: "The axillary vein lies medial to the axillary artery throughout its course and is not enclosed within the axillary sheath, allowing it to expand freely during increased venous return." },
+            { q: "A patient has an infection on the thumb. Which lymphatic pathway will the infection follow, and which nodes will be involved?", c: "Follows cephalic vein directly to deltopectoral and apical axillary nodes, bypassing cubital nodes", i: ["Follows basilic vein to cubital nodes first, then axillary nodes", "Follows deep arteries directly to central axillary nodes", "Follows cephalic vein to cubital nodes first, then deltopectoral nodes", "Follows intercapitular veins to supratrochlear nodes"], r: "Lymphatics from the thumb and lateral fingers ascend alongside the cephalic vein directly to the deltopectoral and apical axillary nodes (bypassing the cubital nodes)." },
+            { q: "A patient has an infection on the medial three fingers. Which lymphatic pathway is primarily involved?", c: "Follows basilic vein and filters through cubital nodes first", i: ["Follows cephalic vein directly to apical nodes", "Follows radial artery directly to humeral nodes", "Follows cephalic vein and filters through deltopectoral nodes", "Follows intercostobrachial nerve to pectoral nodes"], r: "Lymphatics from the medial three fingers follow the basilic vein and filter through the cubital nodes first." },
+            { q: "Where do the efferent vessels of the cubital (supratrochlear) lymph nodes drain?", c: "Pierce the deep fascia with the basilic vein to enter humeral (lateral) axillary nodes", i: ["Pierce the clavipectoral fascia to enter apical axillary nodes", "Travel with the cephalic vein to deltopectoral nodes", "Drain into the subclavian lymphatic trunk directly", "Drain into the central axillary nodes via the basilic vein"], r: "Cubital (Supratrochlear) Nodes efferent vessels pierce the deep fascia with the basilic vein to enter the humeral (lateral) axillary nodes." },
+            { q: "Deep lymphatic vessels of the upper limb drain lymph from joint capsules, periosteum, tendons, and deep muscles. Where do they terminate primarily?", c: "Humeral (lateral) axillary nodes", i: ["Cubital (supratrochlear) nodes", "Pectoral (anterior) axillary nodes", "Deltopectoral nodes", "Subscapular axillary nodes"], r: "Deep Lymph Vessels drain lymph from joint capsules, periosteum, tendons, and deep muscles, terminating primarily in the humeral (lateral) axillary nodes." },
+            { q: "What is the final terminal drainage pathway of the apical axillary lymph nodes on the right versus the left side?", c: "Subclavian lymphatic trunk drains into the right lymphatic duct on the right and thoracic duct on the left", i: ["Thoracic duct on the right and right lymphatic duct on the left", "Internal jugular vein on both sides", "Subclavian vein directly on the right and thoracic duct on the left", "Right lymphatic duct on both sides"], r: "Efferents from the apical nodes form the subclavian lymphatic trunk, which drains into the right lymphatic duct on the right side and the thoracic duct on the left side." },
+            { q: "A patient develops red streaks along the arm following a minor skin abrasion on the hand, with tender cubital nodes. What is the diagnosis and the most likely causative organisms?", c: "Lymphangitis; Streptococcus pyogenes or Staphylococcus aureus", i: ["Lymphedema; Streptococcus pyogenes or Staphylococcus aureus", "Lymphangitis; Escherichia coli or Klebsiella", "Cellulitis; Pseudomonas aeruginosa or Proteus", "Lymphadenitis; Mycobacterium tuberculosis"], r: "Lymphangitis: Inflammation of the lymph vessels (often seen as red streaks on the skin) following infection. Most commonly caused by Streptococcus pyogenes or Staphylococcus aureus entering via a minor distal skin abrasion; it frequently progresses to painful lymphadenitis." },
+            { q: "A patient who underwent axillary clearance for breast cancer develops non-pitting edema of the arm. Why are they advised to avoid BP cuffs and venipuncture on the affected limb?", c: "To prevent secondary cellulitis and worsening lymphedema", i: ["To prevent deep vein thrombosis in the cephalic vein", "To avoid dislodging the subclavian lymphatic trunk", "To prevent avulsion of the intercostobrachial nerve", "To avoid triggering axillary lymph node hyperplasia"], r: "Patients who have undergone axillary dissection are advised to avoid blood pressure cuffs, venipuncture, and IV cannulation on the affected limb to prevent secondary cellulitis and worsening lymphedema." },
+            { q: "The Superior Lateral Cutaneous Nerve of Arm is a branch of which nerve/plexus?", c: "Axillary Nerve (Posterior Cord)", i: ["Musculocutaneous Nerve (Lateral Cord)", "Radial Nerve (Posterior Cord)", "Medial Cutaneous Nerve of Arm (Medial Cord)", "Supraclavicular Nerve (Cervical Plexus)"], r: "Shoulder: Superior Lateral Cutaneous Nerve of Arm (branch of Axillary Nerve; Posterior Cord of Brachial Plexus)." },
+            { q: "The Lateral Cutaneous Nerve of the Forearm is a direct continuation of which nerve?", c: "Musculocutaneous Nerve", i: ["Radial Nerve", "Median Nerve", "Ulnar Nerve", "Medial Cutaneous Nerve of Forearm"], r: "Forearm: Lateral Cutaneous Nerve of Forearm (continuation of Musculocutaneous Nerve)." },
+            { q: "The Intercostobrachial nerve is the lateral cutaneous branch of which specific intercostal nerve?", c: "2nd intercostal nerve (T2)", i: ["1st intercostal nerve (T1)", "3rd intercostal nerve (T3)", "4th intercostal nerve (T4)", "5th intercostal nerve (T5)"], r: "Intercostobrachial Nerve (T2): Represents the lateral cutaneous branch of the 2nd intercostal nerve." },
+            { q: "Which nerve arises from the radial nerve to supply the lower lateral aspect of the arm?", c: "Inferior Lateral Cutaneous Nerve of Arm", i: ["Superior Lateral Cutaneous Nerve of Arm", "Posterior Cutaneous Nerve of Arm", "Medial Cutaneous Nerve of Arm", "Intercostobrachial Nerve"], r: "Inferior Lateral Cutaneous Nerve of Arm: Arises from the radial nerve (alongside the posterior cutaneous nerve of the forearm) to supply the lower lateral aspect of the arm." },
+            
+            // DIRECT RECALL (20 Questions)
+            { q: "The skin of the upper limb is supplied by nerves originating from which two major sources?", c: "Brachial plexus and intercostal nerves", i: ["Cervical plexus and thoracic nerves", "Lumbar plexus and sacral plexus", "Brachial plexus and cervical plexus", "Intercostal nerves and lumbar plexus"], r: "The skin of the upper limb is supplied by nerves originating from the brachial plexus and the intercostal nerves." },
+            { q: "Which nerves supply the pectoral region skin?", c: "Anterior and Lateral Cutaneous Branches of Intercostal Nerves (T2-T6) and Supraclavicular Nerves (C3, C4)", i: ["Intercostobrachial Nerve and Medial Cutaneous Nerve of Arm", "Supraclavicular Nerves and Superior Lateral Cutaneous Nerve of Arm", "Lateral Cutaneous Nerve of Forearm and Medial Cutaneous Nerve of Forearm", "Posterior Cutaneous Nerve of Arm and Radial Nerve"], r: "Pectoral Region: Anterior and Lateral Cutaneous Branches of Intercostal Nerves (T2-T6); Supraclavicular Nerves (C3, C4)." },
+            { q: "Which nerves supply the skin of the axilla?", c: "Intercostobrachial Nerve (T2) and Medial Cutaneous Nerve of Arm", i: ["Supraclavicular Nerves and Superior Lateral Cutaneous Nerve of Arm", "Medial Cutaneous Nerve of Arm and Posterior Cutaneous Nerve of Arm", "Lateral Cutaneous Nerve of Arm and Radial Nerve", "Supraclavicular Nerves and Intercostobrachial Nerve"], r: "Axilla: Intercostobrachial Nerve (T2); Medial Cutaneous Nerve of Arm." },
+            { q: "Which nerves supply the skin of the shoulder?", c: "Supraclavicular Nerves (C3, C4) and Superior Lateral Cutaneous Nerve of Arm", i: ["Intercostobrachial Nerve and Medial Cutaneous Nerve of Arm", "Lateral Cutaneous Nerve of Arm and Posterior Cutaneous Nerve of Arm", "Musculocutaneous Nerve and Radial Nerve", "Medial Cutaneous Nerve of Forearm and Supraclavicular Nerves"], r: "Shoulder: Supraclavicular Nerves (C3, C4); Superior Lateral Cutaneous Nerve of Arm (branch of Axillary Nerve)." },
+            { q: "The Medial Cutaneous Nerve of the Arm originates from which cord of the brachial plexus?", c: "Medial Cord", i: ["Lateral Cord", "Posterior Cord", "Superior Trunk", "Inferior Trunk"], r: "Arm: Medial Cutaneous Nerve of Arm (medial side) - Medial Cord." },
+            { q: "The Posterior Cutaneous Nerve of the Arm is a branch of which nerve?", c: "Radial Nerve", i: ["Musculocutaneous Nerve", "Axillary Nerve", "Median Nerve", "Ulnar Nerve"], r: "Arm: Posterior Cutaneous Nerve of Arm (branch of Radial Nerve)." },
+            { q: "Which nerve supplies the medial 1.5 digits and medial palm/dorsum of the hand?", c: "Ulnar Nerve", i: ["Median Nerve", "Radial Nerve", "Musculocutaneous Nerve", "Axillary Nerve"], r: "Hand: Ulnar Nerve (medial 1.5 digits and medial palm/dorsum)." },
+            { q: "Which nerve supplies the lateral 3.5 digits and lateral palm of the hand?", c: "Median Nerve", i: ["Ulnar Nerve", "Radial Nerve", "Musculocutaneous Nerve", "Axillary Nerve"], r: "Hand: Median Nerve (lateral 3.5 digits and lateral palm)." },
+            { q: "Which nerve supplies the lateral dorsum of the hand and lateral 2.5 digits?", c: "Radial Nerve", i: ["Median Nerve", "Ulnar Nerve", "Musculocutaneous Nerve", "Axillary Nerve"], r: "Hand: Radial Nerve (lateral dorsum of hand and lateral 2.5 digits)." },
+            { q: "The digital nerves of the digits are branches of which two nerves?", c: "Median and Ulnar Nerves", i: ["Radial and Median Nerves", "Ulnar and Radial Nerves", "Musculocutaneous and Median Nerves", "Axillary and Radial Nerves"], r: "Digits: Digital Nerves from the Median and Ulnar Nerves." },
+            { q: "Which dermatome supplies the skin over the deltoid and lateral arm?", c: "C5", i: ["C6", "C7", "C8", "T1"], r: "C5: Skin over the deltoid and lateral arm." },
+            { q: "Which dermatome supplies the ring and little fingers, and medial forearm?", c: "C8", i: ["C5", "C6", "C7", "T1"], r: "C8: Skin over the ring and little fingers, and medial forearm." },
+            { q: "Which dermatomes align along the preaxial (lateral) border and postaxial (medial) border of the upper limb, respectively?", c: "Preaxial: C5-C6; Postaxial: C8-T1", i: ["Preaxial: C8-T1; Postaxial: C5-C6", "Preaxial: C6-C7; Postaxial: T1-T2", "Preaxial: C5; Postaxial: C8", "Preaxial: C7-C8; Postaxial: T1-T2"], r: "C5-C6 align along the preaxial (lateral) border and C8-T1 align along the postaxial (medial) border." },
+            { q: "Where does the Cephalic Vein originate?", c: "Lateral side of the dorsal venous arch", i: ["Medial side of the dorsal venous arch", "Palmar venous plexus", "Radial side of the forearm", "Cubital fossa"], r: "Cephalic Vein: Starts from the lateral side of the dorsal venous arch." },
+            { q: "Where does the Basilic Vein originate?", c: "Medial side of the dorsal venous arch", i: ["Lateral side of the dorsal venous arch", "Palmar venous plexus", "Ulnar side of the forearm", "Cubital fossa"], r: "Basilic Vein: Starts from the medial side of the dorsal venous arch." },
+            { q: "The Median Cubital Vein connects which two superficial veins?", c: "Cephalic Vein (lateral) and Basilic Vein (medial)", i: ["Cephalic Vein (medial) and Basilic Vein (lateral)", "Basilic Vein and Axillary Vein", "Cephalic Vein and Subclavian Vein", "Median Antebrachial Vein and Basilic Vein"], r: "Median Cubital Vein: Runs obliquely across the roof of the cubital fossa, connecting the Cephalic Vein (lateral) and Basilic Vein (medial)." },
+            { q: "Which structures do the Deltopectoral lymph nodes drain before draining into the Apical Axillary Nodes?", c: "Lateral part of the breast and the shoulder region", i: ["Medial part of the breast and medial arm", "Upper limb digits and forearm", "Deep joint capsules and tendons", "Posterior chest wall and back"], r: "Deltopectoral Nodes: Located along the Cephalic Vein in the deltopectoral triangle. They drain the lateral part of the breast and the shoulder region before draining into the Apical Axillary Nodes." },
+            { q: "Where are the Cubital (Supratrochlear) lymph nodes located?", c: "2-3 cm proximal to the medial epicondyle along the basilic vein", i: ["Distal to the lateral epicondyle along the cephalic vein", "In the deltopectoral triangle", "Inferior to the clavicle along the axillary vein", "At the apex of the axilla"], r: "Cubital (Supratrochlear) Nodes: Typically situated ~2-3 cm proximal to the medial epicondyle of the humerus along the basilic vein." },
+            { q: "Which axillary lymph node group receives most of the lymph from the breast?", c: "Pectoral (anterior) nodes", i: ["Humeral (lateral) nodes", "Subscapular (posterior) nodes", "Central nodes", "Apical nodes"], r: "The pectoral (anterior) nodes receive most of the lymph from the breast." },
+            { q: "Which axillary lymph node group receives most of the lymph from the upper limb?", c: "Humeral (lateral) nodes", i: ["Pectoral (anterior) nodes", "Subscapular (posterior) nodes", "Central nodes", "Apical nodes"], r: "The humeral (lateral) nodes receive most of the lymph from the upper limb." }
+        ];
+
+        let candidateID = ""; 
+        let candidateDept = ""; 
+        let questions = []; 
+        let currentQ = 0; 
+        let answers = {}; 
+        let flagged = {}; 
+        let timeLeft = TOTAL_TIME_SECONDS; 
+        let isSubmitted = false; 
+        let timerInterval;
+        let examStartTime = 0;
+        const appDiv = document.getElementById('app');
+
+        window.addEventListener('beforeunload', (e) => {
+            if (!isSubmitted && candidateID && timeLeft > 0) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        const icons = {
+            user: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            book: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /></svg>`,
+            clock: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            check: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>`,
+            flag: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" /></svg>`,
+            flagSolid: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd" /></svg>`
+        };
+
+        const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+
+        function getActiveStateKey(id) { return `tlt_active_exam_${EXAM_KEY}_${id}`; }
+
+        function saveActiveState() {
+            if (!candidateID || isSubmitted) return;
+            const state = { candidateID, candidateDept, questions, currentQ, answers, flagged, examStartTime, totalTime: TOTAL_TIME_SECONDS };
+            localStorage.setItem(getActiveStateKey(candidateID), JSON.stringify(state));
+        }
+
+        function clearActiveState() {
+            if (candidateID) localStorage.removeItem(getActiveStateKey(candidateID));
+        }
+
+        function initApp() {
+            const rawSession = localStorage.getItem('tlt_session');
+            let sessionID = "";
+            if (rawSession) { try { sessionID = JSON.parse(rawSession).id || ""; } catch(e) {} }
+
+            if (sessionID) {
+                const activeStateRaw = localStorage.getItem(getActiveStateKey(sessionID));
+                if (activeStateRaw) {
+                    try {
+                        const state = JSON.parse(activeStateRaw);
+                        const elapsed = Math.floor((Date.now() - state.examStartTime) / 1000);
+                        const remaining = state.totalTime - elapsed;
+
+                        if (remaining > 0) {
+                            candidateID = state.candidateID; candidateDept = state.candidateDept;
+                            questions = state.questions; currentQ = state.currentQ || 0;
+                            answers = state.answers || {}; flagged = state.flagged || {};
+                            timeLeft = remaining; examStartTime = state.examStartTime;
+                            startTimer(); renderExam(); return;
+                        } else {
+                            candidateID = state.candidateID; candidateDept = state.candidateDept;
+                            questions = state.questions; answers = state.answers || {}; 
+                            flagged = state.flagged || {}; timeLeft = 0;
+                            clearActiveState(); submitQuiz(); return;
+                        }
+                    } catch(e) {}
+                }
+            }
+
+            renderLogin();
+            if (sessionID) {
+                const idField = document.getElementById('cand-id');
+                if (idField) { idField.value = sessionID; validateInput(); }
+            }
+        }
+
+        function validateInput() {
+            const idInput = document.getElementById('cand-id').value.trim().toUpperCase();
+            const dInput = document.getElementById('cand-dept').value.trim();
+            const btn = document.getElementById('start-btn');
+            const errorMsg = document.getElementById('id-error');
+            const isValidId = /^TLT260(59\d{2}|60\d{2}|6100)$/.test(idInput);
+            
+            if (idInput !== "" && !isValidId) errorMsg.classList.remove('opacity-0');
+            else errorMsg.classList.add('opacity-0');
+
+            if (isValidId && dInput) { 
+                btn.disabled = false; 
+                btn.className = "w-full py-3.5 mt-2 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-900/50 transition-all active:scale-[0.98]"; 
+            } else { 
+                btn.disabled = true; 
+                btn.className = "w-full py-3.5 mt-2 rounded-xl font-semibold text-slate-500 bg-slate-800 cursor-not-allowed transition-all"; 
+            }
+        }
+
+        function startExam() {
+            candidateID = document.getElementById('cand-id').value.trim().toUpperCase(); 
+            candidateDept = document.getElementById('cand-dept').value.trim();
+            localStorage.setItem('tlt_session', JSON.stringify({ id: candidateID, timestamp: Date.now() }));
+
+            questions = rawQuestions.sort(() => Math.random() - 0.5).map(q => { 
+                const opts = [q.c, ...q.i].sort(() => Math.random() - 0.5); 
+                return { ...q, options: opts }; 
+            });
+
+            examStartTime = Date.now(); timeLeft = TOTAL_TIME_SECONDS;
+            saveActiveState(); startTimer(); renderExam();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+                timeLeft = TOTAL_TIME_SECONDS - elapsed;
+
+                if (timeLeft > 0 && !isSubmitted) { 
+                    const display = document.getElementById('timer-display');
+                    if (display) { 
+                        display.innerText = formatTime(timeLeft); 
+                        if (timeLeft < 300) display.parentElement.classList.add('text-red-400', 'animate-pulse'); 
+                    }
+                } else if (timeLeft <= 0 && !isSubmitted) {
+                    clearInterval(timerInterval); submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function renderLogin() {
+            const timeInMinutes = Math.floor(TOTAL_TIME_SECONDS / 60);
+            appDiv.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-full p-8 md:p-12">
+                    <div class="w-16 h-16 bg-blue-900/50 text-blue-400 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-blue-800/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-900/30 px-3 py-1 rounded border border-blue-800/30 mb-3">${EXAM_SUBJECT}</span>
+                    <h1 class="text-3xl font-bold text-white tracking-tight text-center mb-2">${EXAM_TOPIC}</h1>
+                    <p class="text-slate-400 text-center mb-8 max-w-sm">Enter details to proceed. You have <strong>${timeInMinutes} minutes</strong> for <strong>${rawQuestions.length} questions</strong>.</p>
+                    <div class="w-full max-w-md space-y-4">
+                        <form onsubmit="event.preventDefault(); if(!document.getElementById('start-btn').disabled) startExam();" class="w-full">
+                            <div class="relative mb-4">${icons.user}<input type="text" id="cand-id" name="tlt_exam_cand_id" autocomplete="username" oninput="validateInput()" class="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:bg-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all text-white placeholder:text-slate-600 font-mono uppercase" placeholder="ID (e.g. TLT2605900)"><p id="id-error" class="text-xs text-red-400 mt-1.5 font-medium ml-1 opacity-0 transition-opacity">Access Denied. ID not in registry.</p></div>
+                            <div class="relative">${icons.book}<input type="text" id="cand-dept" oninput="validateInput()" class="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:bg-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all text-white placeholder:text-slate-600" placeholder="Department / Course"></div>
+                            <button type="submit" id="start-btn" disabled class="w-full py-3.5 mt-6 rounded-xl font-semibold text-slate-500 bg-slate-800 cursor-not-allowed transition-all">Start Assessment</button>
+                        </form>
+                    </div>
+                </div>`;
+        }
+
+        function renderExam() {
+            let savedScroll = 0;
+            const existingGrid = document.getElementById('q-nav-grid');
+            if (existingGrid) savedScroll = existingGrid.scrollLeft;
+
+            const q = questions[currentQ]; 
+            const hasAnsweredAll = Object.keys(answers).length === questions.length; 
+            const progressPct = (Object.keys(answers).length / questions.length) * 100;
+            const isFlagged = flagged[currentQ] || false;
+            
+            let gridHTML = `<div id="q-nav-grid" class="flex gap-2 overflow-x-auto pb-3 custom-scroll mb-6">`;
+            questions.forEach((_, idx) => {
+                const isAns = answers[idx] !== undefined; 
+                const isCurr = idx === currentQ;
+                const isF = flagged[idx];
+                let btnClass = "min-w-[36px] h-9 rounded-lg font-medium text-xs flex items-center justify-center transition-all flex-shrink-0 cursor-pointer ";
+                if (isCurr && isAns) btnClass += "bg-blue-600 text-white shadow-md shadow-blue-500/30";
+                else if (isCurr) btnClass += "border-2 border-blue-500 text-blue-400 bg-blue-950/50";
+                else if (isF) btnClass += "bg-yellow-900/50 text-yellow-400 border border-yellow-700/50 hover:bg-yellow-900";
+                else if (isAns) btnClass += "bg-slate-800 text-slate-200 hover:bg-slate-700";
+                else btnClass += "bg-slate-950 text-slate-500 border border-slate-800 hover:border-slate-700 hover:text-slate-300";
+                gridHTML += `<div id="q-btn-${idx}" onclick="jumpToQ(${idx})" class="${btnClass}">${idx + 1}</div>`;
+            }); 
+            gridHTML += `</div>`;
+
+            let optionsHTML = `<div class="space-y-3 mt-6">`;
+            q.options.forEach((opt, idx) => {
+                const isSelected = answers[currentQ] === opt;
+                optionsHTML += `<button onclick="selectOption(${idx})" class="option-btn w-full text-left p-4 rounded-xl border-2 ${isSelected ? 'border-blue-500 bg-blue-950/40' : 'border-slate-800 bg-slate-950/50 hover:border-slate-700 hover:bg-slate-900'}">
+                    <div class="flex items-start gap-4">
+                        <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center mt-0.5 flex-shrink-0 font-bold text-xs ${isSelected ? 'border-blue-500 bg-blue-600 text-white' : 'border-slate-700 text-slate-500'}">${optionLetters[idx]}</div>
+                        <span class="text-slate-200 text-base leading-relaxed ${isSelected ? 'font-medium text-white' : ''}">${opt}</span>
+                    </div>
+                </button>`;
+            }); 
+            optionsHTML += `</div>`;
+
+            appDiv.innerHTML = `
+                <div class="bg-slate-950 text-white px-6 py-4 flex justify-between items-center flex-wrap gap-4 border-b border-slate-800">
+                    <div class="flex-1 min-w-0">
+                        <span class="text-[11px] font-bold text-blue-400 uppercase tracking-widest">${EXAM_SUBJECT}</span>
+                        <h2 class="text-sm font-bold text-slate-200">${EXAM_TOPIC}</h2>
+                        <div class="text-xs mt-1 font-mono text-slate-400 truncate">${candidateID} <span class="text-slate-600 mx-1">•</span> <span class="font-sans">${candidateDept}</span></div>
+                    </div>
+                    <div class="flex items-center gap-4 shrink-0">
+                        <button onclick="toggleFlag()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border ${isFlagged ? 'bg-yellow-900/40 border-yellow-700/50 text-yellow-400' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'} transition-colors text-xs font-semibold">
+                            ${isFlagged ? icons.flagSolid : icons.flag} ${isFlagged ? 'Flagged' : 'Flag for Review'}
+                        </button>
+                        <div class="flex items-center gap-2 bg-slate-900 px-4 py-2 rounded-lg border border-slate-800 font-mono text-lg font-bold text-blue-400 shadow-inner">${icons.clock}<span id="timer-display">${formatTime(Math.max(0, timeLeft))}</span></div>
+                    </div>
+                </div>
+                <div class="h-1 w-full bg-slate-950"><div class="h-full bg-blue-500 transition-all duration-300" style="width: ${progressPct}%"></div></div>
+                <div class="p-6 md:p-8 flex-1 flex flex-col">
+                    ${gridHTML}
+                    <div class="flex-1"><div class="flex items-start gap-4 mb-2"><span class="text-4xl font-black text-slate-700">${currentQ + 1}</span><h2 class="text-xl md:text-2xl font-semibold text-white leading-snug mt-1">${q.q}</h2></div>${optionsHTML}</div>
+                    <div class="mt-10 flex justify-between items-center"><button onclick="changeQ(-1)" class="px-6 py-3 rounded-xl font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed" ${currentQ === 0 ? 'disabled' : ''}>← Previous</button>${hasAnsweredAll || currentQ === questions.length - 1 ? `<button onclick="submitQuiz()" class="px-8 py-3 rounded-xl font-bold text-white bg-green-600 hover:bg-green-500 shadow-lg shadow-green-900/30 transition-all active:scale-95">Submit Exam</button>` : `<button onclick="changeQ(1)" class="px-8 py-3 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors shadow-md active:scale-95">Next →</button>`}</div>
+                </div>`;
+
+            const newGrid = document.getElementById('q-nav-grid');
+            if (newGrid) {
+                newGrid.scrollLeft = savedScroll;
+                const activeBtn = document.getElementById(`q-btn-${currentQ}`);
+                if (activeBtn) {
+                    const gridRect = newGrid.getBoundingClientRect();
+                    const btnRect = activeBtn.getBoundingClientRect();
+                    if (btnRect.left < gridRect.left || btnRect.right > gridRect.right) {
+                        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                }
+            }
+        }
+
+        async function submitQuiz() {
+            isSubmitted = true; clearInterval(timerInterval); clearActiveState();
+
+            appDiv.innerHTML = `<div class="flex flex-col items-center justify-center h-full p-12"><div class="w-12 h-12 border-4 border-slate-800 border-t-blue-500 rounded-full animate-spin mb-4"></div><p class="text-slate-400 font-medium animate-pulse">Calculating score & transmitting verification...</p></div>`;
+            
+            const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+            const timeSpentSeconds = Math.min(TOTAL_TIME_SECONDS, elapsed > 0 ? elapsed : TOTAL_TIME_SECONDS - timeLeft); 
+            
+            let score = 0;
+            questions.forEach((q, index) => { if (answers[index] === q.c) score++; });
+            const percentage = Math.round((score / questions.length) * 100); 
+            let emailStatus = "";
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString();
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            const newRecord = { examTitle: EXAM_TOPIC, subject: EXAM_SUBJECT, score, total: questions.length, percent: percentage, date: dateStr, time: timeStr };
+
+            try {
+                const storageKey = 'tlt_score_history_' + candidateID;
+                const existingHistory = JSON.parse(localStorage.getItem(storageKey) || "[]");
+                existingHistory.unshift(newRecord);
+                localStorage.setItem(storageKey, JSON.stringify(existingHistory));
+            } catch(e) {}
+
+            if (WEB3FORMS_ACCESS_KEY) {
+                try {
+                    const response = await fetch('https://api.web3forms.com/submit', { 
+                        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, 
+                        body: JSON.stringify({ access_key: WEB3FORMS_ACCESS_KEY, name: candidateID, email: "system@mockexam.com", subject: `Exam Result: ${candidateID} - ${percentage}% (${EXAM_TOPIC})`, from_name: "Mock Exam Portal", Subject: EXAM_SUBJECT, Topic: EXAM_TOPIC, Candidate_ID: candidateID, Department: candidateDept, Score: `${score} out of ${questions.length} (${percentage}%)`, Time_Spent: formatTime(timeSpentSeconds) }) 
+                    });
+                    if (response.status === 200) { emailStatus = `<div class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-green-950/60 text-green-400 text-sm font-semibold rounded-full border border-green-800/60">${icons.check} Result verified & logged</div>`; } else { throw new Error("Failed"); }
+                } catch (e) { emailStatus = `<div class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-red-950/60 text-red-400 text-sm font-semibold rounded-full border border-red-800/60">${icons.x} Verification offline. Saved locally.</div>`; }
+            } 
+            renderResults(score, percentage, emailStatus, dateStr, timeStr);
+        }
+
+        let currentResultFilter = 'all';
+
+        function renderResults(score, percentage, emailStatus, dateStr, timeStr) {
+            const strokeColor = percentage >= 70 ? '#22c55e' : percentage >= 50 ? '#f59e0b' : '#ef4444';
+            
+            appDiv.innerHTML = `
+                <div class="bg-slate-950 text-white p-6 md:p-8 text-center border-b border-slate-800">
+                    <span class="inline-block text-[11px] font-bold tracking-widest uppercase bg-blue-900/40 text-blue-400 border border-blue-800/50 px-3 py-1 rounded mb-2">${EXAM_SUBJECT}</span>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">${EXAM_TOPIC}</h1>
+                    <div class="flex justify-center items-center gap-4 mt-3 pt-3 border-t border-slate-800/80 font-mono text-xs text-slate-400">
+                        <span class="text-blue-400 font-bold">${candidateID}</span> <span class="text-slate-600">•</span> <span class="text-slate-300 font-sans">${candidateDept}</span> <span class="text-slate-600">•</span> <span>${dateStr} ${timeStr}</span>
+                    </div>
+                </div>
+
+                <div class="p-6 md:p-8 text-center border-b border-slate-800">
+                    <div class="relative w-40 h-40 mx-auto mb-2">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle" stroke="${strokeColor}" stroke-dasharray="${percentage}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <text x="18" y="21" class="percentage">${percentage}%</text>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-black text-white mb-2">${score} / ${questions.length} Correct</h2>
+                    <p class="text-xs text-slate-400 mb-6 uppercase tracking-wider font-semibold">${percentage >= 70 ? 'Distinction Standard' : percentage >= 50 ? 'Pass Standard' : 'Requires Revision'}</p>
+                    <div class="flex justify-center">
+                        <a href="index.html" class="inline-flex items-center justify-center px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl transition-all text-sm shadow-lg shadow-blue-900/30 active:scale-95">Return to Dashboard</a>
+                    </div>
+                    ${emailStatus}
+                </div>
+
+                <div class="p-6 md:p-10 bg-slate-950 flex-1">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                        <h3 class="text-lg font-bold text-white">Question Analysis</h3>
+                        <div class="flex gap-2 bg-slate-900 p-1 rounded-lg border border-slate-800 overflow-x-auto custom-scroll w-full md:w-auto">
+                            <button onclick="setResultFilter('all')" id="filter-btn-all" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-blue-600 text-white whitespace-nowrap">All</button>
+                            <button onclick="setResultFilter('correct')" id="filter-btn-correct" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Correct</button>
+                            <button onclick="setResultFilter('incorrect')" id="filter-btn-incorrect" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Incorrect</button>
+                            <button onclick="setResultFilter('answered')" id="filter-btn-answered" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Answered</button>
+                            <button onclick="setResultFilter('unanswered')" id="filter-btn-unanswered" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Unanswered</button>
+                        </div>
+                    </div>
+                    <div id="results-container" class="space-y-6"></div>
+                </div>
+            `;
+            currentResultFilter = 'all';
+            renderResultQuestions();
+        }
+
+        function setResultFilter(filter) {
+            currentResultFilter = filter;
+            ['all', 'correct', 'incorrect', 'answered', 'unanswered'].forEach(f => {
+                const btn = document.getElementById(`filter-btn-${f}`);
+                if (f === filter) btn.className = "px-3 py-1.5 text-xs font-semibold rounded-md bg-blue-600 text-white whitespace-nowrap";
+                else btn.className = "px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap";
+            });
+            renderResultQuestions();
+        }
+
+        function renderResultQuestions() {
+            const container = document.getElementById('results-container');
+            container.innerHTML = '';
+            let count = 0;
+
+            questions.forEach((q, index) => {
+                const userAns = answers[index]; 
+                const isCorrect = userAns === q.c;
+                const isAnswered = userAns !== undefined;
+                
+                if (currentResultFilter === 'correct' && !isCorrect) return;
+                if (currentResultFilter === 'incorrect' && (isCorrect || !isAnswered)) return;
+                if (currentResultFilter === 'answered' && !isAnswered) return;
+                if (currentResultFilter === 'unanswered' && isAnswered) return;
+
+                count++;
+                const icon = isCorrect ? `<div class="w-8 h-8 rounded-full bg-green-950 text-green-400 flex items-center justify-center flex-shrink-0 mt-0.5 border border-green-800">${icons.check}</div>` : `<div class="w-8 h-8 rounded-full bg-red-950 text-red-400 flex items-center justify-center flex-shrink-0 mt-0.5 border border-red-800">${icons.x}</div>`;
+                
+                container.innerHTML += `<div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-sm flex gap-4">${icon}<div class="flex-1"><p class="font-semibold text-white text-base md:text-lg mb-4 leading-snug"><span class="text-slate-500 font-bold mr-2">${index + 1}.</span>${q.q}</p><div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4"><div class="bg-slate-950 p-3 rounded-lg border border-slate-800"><span class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Your Answer</span><span class="${isCorrect ? 'text-green-400' : 'text-red-400 line-through'} font-medium">${userAns || 'Not Answered'}</span></div>${!isCorrect ? `<div class="bg-green-950/40 p-3 rounded-lg border border-green-900/50"><span class="block text-xs font-bold text-green-500 uppercase tracking-wider mb-1">Correct Answer</span><span class="text-green-300 font-medium">${q.c}</span></div>` : ''}</div><div class="bg-blue-950/30 p-4 rounded-xl border border-blue-900/40"><span class="flex items-center gap-2 font-bold text-blue-400 text-xs uppercase tracking-wider mb-2">Rationale</span><p class="text-sm text-slate-300 leading-relaxed">${q.r}</p></div></div></div>`;
+            });
+
+            if (count === 0) {
+                container.innerHTML = `<p class="text-slate-500 text-center py-8">No questions match this filter.</p>`;
+            }
+        }
+
+        function formatTime(seconds) { 
+            const m = Math.floor(seconds / 60).toString().padStart(2, '0'); 
+            const s = (seconds % 60).toString().padStart(2, '0'); 
+            return `${m}:${s}`; 
+        }
+
+        window.selectOption = function(idx) { 
+            if (isSubmitted) return; 
+            answers[currentQ] = questions[currentQ].options[idx]; 
+            saveActiveState(); renderExam(); 
+        }
+        window.changeQ = function(delta) { 
+            if (isSubmitted) return; 
+            const newQ = currentQ + delta; 
+            if (newQ >= 0 && newQ < questions.length) { 
+                currentQ = newQ; saveActiveState(); renderExam(); 
+            } 
+        }
+        window.jumpToQ = function(idx) { 
+            if (isSubmitted) return; 
+            currentQ = idx; saveActiveState(); renderExam(); 
+        }
+        window.toggleFlag = function() {
+            if (isSubmitted) return;
+            flagged[currentQ] = !flagged[currentQ];
+            saveActiveState(); renderExam();
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
