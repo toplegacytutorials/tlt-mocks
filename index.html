@@ -209,6 +209,11 @@
                 file: 'esr_pcv.html', color: 'emerald' 
             },
             { 
+                id: 'wbcs', title: 'PHYSIOLOGY - WBCS, INFLAMMATION, RES & SPLEEN', desc: '50 Questions • 30 mins', 
+                subject: 'Physiology', sub: 'Blood Physiology', 
+                file: 'wbcs.html', color: 'emerald' 
+            },
+            { 
                 id: 'introphs_cvs', title: 'PHYSIOLOGY - INTRODUCTION TO CARDIOVASCULAR PHYSIOLOGY', desc: '60 Questions • 40 mins', 
                 subject: 'Physiology', sub: 'Cardiovascular Physiology', 
                 file: 'introphs_cvs.html', color: 'emerald' 
@@ -297,6 +302,7 @@
                     localStorage.removeItem(`tlt_active_exam_esr_pcv_${id}`);
                     localStorage.removeItem(`tlt_active_exam_introphs_cvs_${id}`);
                     localStorage.removeItem(`tlt_active_exam_cut_inn_${id}`);
+                    localStorage.removeItem(`tlt_active_exam_wbcs_${id}`);
                     localStorage.removeItem(`tlt_active_exam_amino_acids_${id}`);
                 } catch(e) {}
             }
