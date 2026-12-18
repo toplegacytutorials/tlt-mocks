@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDICAL BIOCHEMISTRY - PEPTIDES AND PROTEINS | TLT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .circular-chart { display: block; margin: 0 auto; max-width: 80%; max-height: 190px; }
+        .circle-bg { fill: none; stroke: #1e293b; stroke-width: 3.8; }
+        .circle { fill: none; stroke-width: 3.8; stroke-linecap: round; animation: progress 1.2s ease-out forwards; }
+        @keyframes progress { 0% { stroke-dasharray: 0 100; } }
+        .percentage { fill: #f8fafc; font-size: 0.6em; text-anchor: middle; font-weight: 700; }
+        .custom-scroll::-webkit-scrollbar { height: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #020617; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .option-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+
+    <div id="app" class="w-full max-w-4xl bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 overflow-hidden min-h-[600px] flex flex-col relative">
+        <!-- Assessment Injected Here -->
+    </div>
+
+    <script>
+        const EXAM_KEY = "peptides";
+        const EXAM_SUBJECT = "Medical Biochemistry";
+        const EXAM_TOPIC = "MEDICAL BIOCHEMISTRY - PEPTIDES AND PROTEINS: CHEMISTRY, STRUCTURE, FUNCTIONS, AND ANALYTICAL METHODS";
+        const TOTAL_TIME_SECONDS = 3600; // 60 minutes
+        const WEB3FORMS_ACCESS_KEY = "a9cd9997-29c3-486f-9667-bb01dfdb0375";
+
+        const rawQuestions = [
+            // MODULE 1: PEPTIDES: INTRODUCTORY CHEMISTRY (Q1-Q10)
+            { q: "Regarding the peptide bond and linear chain stoichiometry, evaluate the following statements:", statements: [{ text: "A linear chain of n amino acids contains (n - 1) peptide bonds.", correct: true }, { text: "A dipeptide contains 2 amino acids and 1 peptide bond.", correct: true }, { text: "A tripeptide contains 3 amino acids and 2 peptide bonds.", correct: true }, { text: "An oligopeptide typically contains roughly 2 to 10 (sometimes up to 20) amino acids.", correct: true }, { text: "A polypeptide is generally defined as having over 50 amino acids with a molecular weight usually above 5 to 10 kDa.", correct: false }], r: "A linear chain of n amino acids has n-1 peptide bonds (A,B,C). Oligopeptide is 2-10 up to 20 (D). Over 50 AAs / >5-10 kDa defines a protein, whereas polypeptide is over 10-50 AAs (E false)." },
+            { q: "Regarding the formation of the peptide bond, evaluate the following statements:", statements: [{ text: "The peptide bond is formed via a dehydration synthesis (condensation) reaction.", correct: true }, { text: "It forms between the alpha-carboxyl group of one amino acid and the alpha-amino group of the next.", correct: true }, { text: "The reaction releases one molecule of water (H2O).", correct: true }, { text: "The resulting linkage is a covalent amide bond.", correct: true }, { text: "The reaction requires ATP hydrolysis to form the bond directly.", correct: false }], r: "Formed via dehydration synthesis/condensation between alpha-carboxyl and alpha-amino groups releasing H2O (A,B,C,D). Source states it is condensation releasing water, not ATP hydrolysis (E false)." },
+            { q: "Concerning the resonance and physical dimensions of the peptide bond, evaluate the following statements:", statements: [{ text: "Resonance delocalizes electrons between the carbonyl oxygen (-C=O) and amide nitrogen (-NH).", correct: true }, { text: "The C-N bond has partial double-bond character of about 40%.", correct: true }, { text: "The bond length of about 1.32 Angstrom sits between a C-N single bond (~1.49 Angstrom) and a C=N double bond (~1.27 Angstrom).", correct: true }, { text: "The peptide bond is rigid, planar, and uncharged.", correct: true }, { text: "All six backbone atoms around the peptide bond lie in one flat plane.", correct: true }], r: "Resonance gives ~40% partial double bond character and 1.32 Å length between single 1.49 Å and double 1.27 Å (A,B,C). Bond is rigid, planar, uncharged yet polar; all six atoms (Ca1, C, O, N, H, Ca2) lie in one plane (D,E)." },
+            { q: "Regarding the cis vs trans configuration of peptide bonds, evaluate the following statements:", statements: [{ text: "The peptide bond generally exists in the trans configuration to minimize steric hindrance between adjacent R-groups.", correct: true }, { text: "Peptide bonds preceding Proline exist in the cis configuration about 5% to 10% of the time.", correct: true }, { text: "Other residues form cis peptide bonds less than 0.1% of the time.", correct: true }, { text: "Proline frequently breaks the trans rule because its cyclic ring creates similar crowding in both orientations.", correct: true }, { text: "Proline strongly favors the trans configuration because its cyclic ring eliminates steric hindrance entirely.", correct: false }], r: "Trans minimizes steric hindrance (A). Preceding Proline, cis occurs 5-10% vs <0.1% for others because the cyclic ring creates similar crowding in both orientations (B,C,D; E false)." },
+            { q: "Concerning bond rotation, dihedral angles, and the Ramachandran plot, evaluate the following statements:", statements: [{ text: "The peptide bond (omega angle) is 180 degrees in trans and 0 degrees in cis.", correct: true }, { text: "The peptide bond (omega) cannot rotate freely, which restricts folding patterns.", correct: true }, { text: "Rotation occurs around the N-Calpha bond (phi) and the Calpha-C bond (psi).", correct: true }, { text: "Sterically allowed (phi, psi) combinations are mapped on a Ramachandran plot.", correct: true }, { text: "Free rotation occurs around the C-N peptide bond while the N-Calpha bond is locked by resonance.", correct: false }], r: "Omega is 180 trans / 0 cis and locked (A,B). Free rotation occurs at phi (N-Ca) and psi (Ca-C) mapped on Ramachandran plot (C,D; E false)." },
+            { q: "Regarding peptide directionality and nomenclature, evaluate the following statements:", statements: [{ text: "Peptides are read and synthesized from the N-terminus (free alpha-amino group, left) to the C-terminus (free alpha-carboxyl group, right).", correct: true }, { text: "To name a peptide, residues are listed from N- to C-terminus.", correct: true }, { text: "Each non-terminal residue ending (-ine, -ate, -an) is replaced with -yl while the C-terminal residue name stays intact.", correct: true }, { text: "Ala-Gly-Ser is named alanylglycylserine.", correct: true }, { text: "Peptides are conventionally read from C-terminus on the left to N-terminus on the right.", correct: false }], r: "Read/synthesized N to C terminus (A,B). Naming replaces non-terminal endings with -yl keeping C-terminal intact, e.g. Ala-Gly-Ser = alanylglycylserine (C,D; E false)." },
+            { q: "Regarding Glutathione (GSH), evaluate the following statements:", statements: [{ text: "Glutathione is a tripeptide (gamma-glutamyl-cysteinyl-glycine).", correct: true }, { text: "It uses an atypical gamma-carboxyl peptide bond from glutamate.", correct: true }, { text: "Its sulfhydryl (-SH) group neutralizes free radicals and protects red blood cell membranes from oxidative damage.", correct: true }, { text: "Glutathione is regenerated by NADPH.", correct: true }, { text: "Glutathione is a nonapeptide synthesized in the hypothalamus.", correct: false }], r: "GSH is gamma-glutamyl-cysteinyl-glycine using gamma-carboxyl bond, -SH protects RBC membranes from oxidative damage and is regenerated by NADPH (A-D). Nonapeptides in hypothalamus are oxytocin/vasopressin (E false)." },
+            { q: "Regarding biologically active peptides (Oxytocin, Vasopressin, Bradykinin), evaluate the following statements:", statements: [{ text: "Oxytocin and Vasopressin (ADH) are nonapeptides (9 amino acids).", correct: true }, { text: "Oxytocin and Vasopressin are synthesized in the hypothalamus and released from the posterior pituitary.", correct: true }, { text: "Oxytocin and Vasopressin differ by only 2 amino acids.", correct: true }, { text: "Bradykinin is a nonapeptide that acts as a potent vasodilator and pain mediator.", correct: true }, { text: "Bradykinin contains 19 amino acids and is synthesized in the anterior pituitary.", correct: false }], r: "Oxytocin/ADH are 9-AA peptides from hypothalamus released by posterior pituitary differing by 2 AAs (A,B,C). Bradykinin is a 9-AA vasodilator/pain mediator (D; E false)." },
+            { q: "Regarding Aspartame and peptide size boundaries, evaluate the following statements:", statements: [{ text: "Aspartame is a dipeptide methyl ester (L-aspartyl-L-phenylalanine methyl ester).", correct: true }, { text: "Aspartame is used as an artificial sweetener.", correct: true }, { text: "A polypeptide is a longer unbranched chain, typically over 10 to 50 amino acids.", correct: true }, { text: "A protein consists of one or more folded polypeptides generally above 50 amino acids.", correct: true }, { text: "A tripeptide contains 4 amino acids and 3 peptide bonds.", correct: false }], r: "Aspartame is L-aspartyl-L-phenylalanine methyl ester sweetener (A,B). Polypeptide >10-50 AAs; Protein >50 AAs (C,D). Tripeptide has 3 AAs and 2 bonds (E false)." },
+            { q: "Evaluate the following statements regarding peptide bond polarity and resonance:", statements: [{ text: "Although uncharged overall, the peptide bond is polar so its C=O and N-H groups readily form hydrogen bonds.", correct: true }, { text: "The partial double bond character arises because electrons are delocalized between carbonyl oxygen and amide nitrogen.", correct: true }, { text: "The C-N bond length in a peptide bond is longer than a standard C=N double bond.", correct: true }, { text: "The C-N bond length in a peptide bond is shorter than a standard C-N single bond.", correct: true }, { text: "Adjacent C-alpha atoms can rotate freely around the omega angle of the peptide bond.", correct: false }], r: "Peptide bond is polar and forms H-bonds (A). Delocalization gives ~40% double bond character (B), 1.32 Å is between 1.27 Å double and 1.49 Å single (C,D). Omega cannot rotate freely (E false)." },
+            
+            // MODULE 2: CLASSIFICATION OF PROTEINS (Q11-Q19)
+            { q: "Regarding simple proteins classified by composition, evaluate the following statements:", statements: [{ text: "Simple proteins yield only amino acids upon hydrolysis.", correct: true }, { text: "Albumins are water-soluble and coagulated by heat (e.g., serum albumin, ovalbumin).", correct: true }, { text: "Globulins are insoluble in pure water but soluble in dilute salt solutions (e.g., immunoglobulins, fibrinogen).", correct: true }, { text: "Histones are strongly basic (rich in Arg and Lys) and bind negatively charged DNA.", correct: true }, { text: "Scleroproteins (albuminoids) are water-soluble globular proteins like hemoglobin.", correct: false }], r: "Simple proteins yield only AAs (A). Albumins water-soluble/heat-coagulable (B); Globulins insoluble pure water/soluble dilute salt (C); Histones basic bind DNA (D); Scleroproteins are insoluble fibrous collagen/keratin (E false)." },
+            { q: "Regarding conjugated proteins, apoproteins, and holoproteins, evaluate the following statements:", statements: [{ text: "Conjugated proteins contain a protein component (apoprotein) and a tightly bound non-protein prosthetic group.", correct: true }, { text: "Holoprotein = apoprotein + prosthetic group.", correct: true }, { text: "Lipoproteins have a lipid prosthetic group (e.g., LDL, HDL, chylomicrons).", correct: true }, { text: "Glycoproteins have a carbohydrate prosthetic group (e.g., antibodies, mucins, erythropoietin).", correct: true }, { text: "Apoprotein refers to the complete functional complex including the prosthetic group.", correct: false }], r: "Conjugated proteins = apoprotein + prosthetic group = holoprotein (A,B). Lipoproteins lipid (C), Glycoproteins carbohydrate (D). Apoprotein is protein part alone (E false)." },
+            { q: "Concerning metalloproteins and hemoproteins, evaluate the following statements:", statements: [{ text: "Metalloproteins contain metal ions like Fe2+, Zn2+, or Cu2+.", correct: true }, { text: "Ferritin contains iron, carbonic anhydrase contains zinc, and ceruloplasmin contains copper.", correct: true }, { text: "Hemoproteins contain a heme prosthetic group.", correct: true }, { text: "Hemoglobin, myoglobin, cytochromes, and catalase are examples of hemoproteins.", correct: true }, { text: "Carbonic anhydrase is a hemoprotein containing a heme group.", correct: false }], r: "Metalloproteins contain Fe, Zn, Cu: ferritin(Fe), carbonic anhydrase(Zn), ceruloplasmin(Cu) (A,B). Hemoproteins have heme: Hb, Mb, cytochromes, catalase (C,D). Carbonic anhydrase is a Zn metalloprotein, not hemoprotein (E false)." },
+            { q: "Regarding phosphoproteins, nucleoproteins, and flavoproteins, evaluate the following statements:", statements: [{ text: "Phosphoproteins contain a phosphate group, with casein in milk as an example.", correct: true }, { text: "Nucleoproteins contain nucleic acid, with chromatin and ribosomes as examples.", correct: true }, { text: "Flavoproteins contain flavin nucleotide FAD or FMN.", correct: true }, { text: "Succinate dehydrogenase is an example of a flavoprotein.", correct: true }, { text: "Casein is classified as a nucleoprotein because it is found in milk.", correct: false }], r: "Phosphoproteins have phosphate e.g. casein (A); Nucleoproteins have nucleic acid e.g. chromatin/ribosomes (B); Flavoproteins have FAD/FMN e.g. succinate dehydrogenase (C,D). Casein is phosphoprotein (E false)." },
+            { q: "Regarding derived proteins, evaluate the following statements:", statements: [{ text: "Derived proteins are products of partial protein hydrolysis or denaturation.", correct: true }, { text: "Primary derived proteins are formed by denaturation without cleaving peptide bonds (e.g., coagulated proteins, metaproteins).", correct: true }, { text: "Secondary derived proteins are formed by progressive chemical or enzymatic hydrolysis (e.g., proteoses, peptones, small peptides).", correct: true }, { text: "Primary derived proteins involve extensive cleavage of peptide bonds into small peptides.", correct: false }, { text: "Metaproteins are classified as primary derived proteins.", correct: true }], r: "Derived = partial hydrolysis/denaturation (A). Primary derived by denaturation without cleaving peptide bonds e.g. coagulated/metaproteins (B,D false,E). Secondary by progressive hydrolysis e.g. proteoses/peptones (C)." },
+            { q: "Regarding globular vs fibrous proteins by shape/conformation, evaluate the following statements:", statements: [{ text: "Globular proteins are compact, spherical with axial ratio < 10 (usually 3 to 4), and generally water-soluble.", correct: true }, { text: "In globular proteins, hydrophobic residues are buried inside and hydrophilic residues sit on the surface.", correct: true }, { text: "Fibrous proteins are long, string-like with axial ratio > 10 and are water-insoluble.", correct: true }, { text: "Hemoglobin, myoglobin, enzymes, and plasma proteins are globular proteins.", correct: true }, { text: "Collagen, keratin, and elastin are water-soluble globular proteins.", correct: false }], r: "Globular compact axial ratio <10 water-soluble, hydrophobic inside hydrophilic outside, e.g. Hb/Mb/enzymes/plasma (A-D). Fibrous axial >10 water-insoluble structural collagen/keratin/elastin (E false)." },
+            { q: "Regarding nutritional classification of proteins, evaluate the following statements:", statements: [{ text: "Complete (First-Class) proteins supply all essential amino acids in adequate ratios.", correct: true }, { text: "Egg, milk, meat, and fish are examples of complete proteins.", correct: true }, { text: "Partially Incomplete proteins lack optimal amounts of one or more limiting essential amino acids.", correct: true }, { text: "Incomplete (Second-Class) proteins completely lack one or more essential amino acids.", correct: true }, { text: "Gelatin is a complete first-class protein because it supplies all essential amino acids.", correct: false }], r: "Complete proteins supply all essential AAs e.g. egg/milk/meat/fish (A,B). Partially incomplete lack optimal amounts of one or more (C). Incomplete completely lack one or more (D). Gelatin lacks tryptophan so incomplete (E false)." },
+            { q: "Concerning specific nutritional examples of protein deficiency, evaluate the following statements:", statements: [{ text: "Cereals are partially incomplete proteins because they are low in lysine.", correct: true }, { text: "Legumes are partially incomplete proteins because they are low in methionine.", correct: true }, { text: "Gelatin is an incomplete protein because it lacks tryptophan.", correct: true }, { text: "Zein in corn is incomplete because it lacks lysine and tryptophan.", correct: true }, { text: "Legumes are complete proteins while egg lacks methionine.", correct: false }], r: "Cereals low in lysine, legumes low in methionine (A,B). Gelatin lacks tryptophan, zein lacks lysine and tryptophan (C,D; E false)." },
+            { q: "Evaluate the following statements regarding conjugated protein subclasses:", statements: [{ text: "Immunoglobulins and fibrinogen are examples of globulins.", correct: true }, { text: "Histones are rich in arginine and lysine.", correct: true }, { text: "Ceruloplasmin is a metalloprotein that transports copper.", correct: true }, { text: "Flavoproteins contain FAD or FMN as their prosthetic group.", correct: true }, { text: "LDL and HDL are glycoproteins containing carbohydrate prosthetic groups.", correct: false }], r: "Ig/fibrinogen are globulins (A), Histones rich Arg/Lys (B), Ceruloplasmin Cu metalloprotein (C), Flavoproteins FAD/FMN (D). LDL/HDL are lipoproteins with lipid groups (E false)." },
+            
+            // MODULE 3: BIOLOGICAL FUNCTIONS OF PROTEINS (Q20-Q25)
+            { q: "Regarding the catalytic and structural functions of proteins, evaluate the following statements:", statements: [{ text: "Enzymes lower activation energy to accelerate metabolic reactions without being consumed or shifting equilibrium.", correct: true }, { text: "Hexokinase and pepsin are examples of catalytic proteins.", correct: true }, { text: "Collagen provides tensile strength in bone, skin, and tendons and is the most abundant protein in the body.", correct: true }, { text: "Keratin is found in hair and nails, while elastin is found in lungs and large arteries.", correct: true }, { text: "Collagen is an enzyme that catalyzes the formation of elastin in arteries.", correct: false }], r: "Enzymes lower activation energy without being consumed/shifting equilibrium e.g. hexokinase/pepsin (A,B). Collagen most abundant structural protein in bone/skin/tendons; keratin hair/nails; elastin lungs/large arteries (C,D; E false)." },
+            { q: "Regarding the transport and storage functions of proteins, evaluate the following statements:", statements: [{ text: "Hemoglobin transports O2 in blood, while myoglobin stores O2 in muscle.", correct: true }, { text: "Albumin transports fatty acids, unconjugated bilirubin, Ca2+, and acidic drugs.", correct: true }, { text: "Transferrin transports iron, while ferritin stores iron intracellularly.", correct: true }, { text: "Ceruloplasmin transports copper.", correct: true }, { text: "Transferrin stores iron intracellularly while ferritin transports iron in plasma.", correct: false }], r: "Hb transports O2, Mb stores O2 (A); Albumin transports FA/bilirubin/Ca2+/acidic drugs (B); Transferrin transports iron, Ferritin stores iron (C; E false); Ceruloplasmin copper (D)." },
+            { q: "Regarding regulatory/hormonal and signaling proteins, evaluate the following statements:", statements: [{ text: "Insulin, glucagon, and growth hormone mediate physiological responses and gene expression.", correct: true }, { text: "Cell-surface receptors, G-proteins, and transcription factors are regulatory/signaling proteins.", correct: true }, { text: "Immunoglobulins/antibodies, complement proteins, and interferons are immunological proteins.", correct: true }, { text: "Insulin and glucagon function as structural fibrous proteins.", correct: false }, { text: "Immunoglobulins defend against pathogens.", correct: true }], r: "Insulin/glucagon/GH, receptors, G-proteins, transcription factors (A,B). Immunoglobulins, complement, interferons are immunological (C,E). Insulin/glucagon are hormonal/signaling, not fibrous (D false)." },
+            { q: "Regarding contractile, motile, and buffering/hemostatic functions of proteins, evaluate the following statements:", statements: [{ text: "Actin and myosin in muscle enable contraction.", correct: true }, { text: "Dynein, kinesin, and tubulin are involved in cilia, flagella, and vesicle transport.", correct: true }, { text: "Plasma albumin maintains colloid osmotic pressure preventing edema.", correct: true }, { text: "Hemoglobin buffers blood pH via histidine imidazole groups alongside plasma proteins.", correct: true }, { text: "Fibrinogen, prothrombin, and clotting factors are classified as catalytic enzymes.", correct: false }], r: "Actin/myosin muscle; dynein/kinesin/tubulin cilia/flagella/vesicles (A,B). Albumin oncotic pressure prevents edema (C); Hb histidine imidazole buffers pH (D). Fibrinogen/prothrombin are hemostatic, not catalytic enzymes (E false)." },
+            { q: "Evaluate the following statements regarding protein physiological roles:", statements: [{ text: "Enzymes shift the chemical equilibrium of a reaction toward products.", correct: false }, { text: "Albumin maintains colloid osmotic pressure and prevents edema.", correct: true }, { text: "Ferritin transports iron in the bloodstream.", correct: false }, { text: "Dynein and kinesin are motor proteins for intracellular transport along microtubules.", correct: true }, { text: "Collagen, keratin, and elastin are water-insoluble fibrous structural proteins.", correct: true }], r: "Enzymes do NOT shift equilibrium (A false). Albumin oncotic pressure prevents edema (B true). Ferritin stores iron, transferrin transports iron (C false). Dynein/kinesin motor proteins (D). Fibrous structural proteins water-insoluble (E)." },
+            { q: "Evaluate the following statements regarding oxygen and metal transport proteins:", statements: [{ text: "Myoglobin stores O2 in muscle and has a hyperbolic O2-dissociation curve.", correct: true }, { text: "Hemoglobin is an alpha2beta2 heterotetramer exhibiting a sigmoidal O2-dissociation curve.", correct: true }, { text: "Ceruloplasmin transports copper while transferrin transports iron.", correct: true }, { text: "Albumin transports unconjugated bilirubin and free fatty acids.", correct: true }, { text: "Myoglobin is an alpha2beta2 heterotetramer that shows cooperativity.", correct: false }], r: "Mb stores O2 in muscle hyperbolic; Hb alpha2beta2 sigmoidal cooperativity (A,B; E false). Ceruloplasmin Cu, transferrin Fe (C), Albumin bilirubin/FA (D)." },
+            
+            // MODULE 4: STRUCTURAL ORGANIZATION OF PROTEINS (Q26-Q38)
+            { q: "Regarding primary structure and sickle cell anemia, evaluate the following statements:", statements: [{ text: "Primary structure is the linear sequence of amino acids from N-terminus to C-terminus.", correct: true }, { text: "It is stabilized by covalent peptide bonds (and disulfide bridges if specifying full covalent connectivity).", correct: true }, { text: "Primary structure survives ordinary denaturation and breaks only through hydrolysis (acid, base, or proteolytic enzymes).", correct: true }, { text: "In sickle cell anemia, a point mutation replaces polar negatively charged glutamate with hydrophobic valine at position 6 of the beta-globin chain (Glu6 to Val6).", correct: true }, { text: "In sickle cell anemia, valine at position 6 is replaced by glutamate to form rigid HbS fibers.", correct: false }], r: "Primary structure N-to-C linear sequence peptide bonds survives denaturation breaks by hydrolysis (A-C). Sickle cell: Glu6 to Val6 on beta-globin creates hydrophobic patch polymerizing deoxy-HbS (D; E false)." },
+            { q: "Regarding secondary structure and alpha-helix dimensions, evaluate the following statements:", statements: [{ text: "Secondary structure refers to local, repeating spatial arrangements of the polypeptide backbone excluding R-group interactions.", correct: true }, { text: "It is stabilized by hydrogen bonds between the carbonyl oxygen (-C=O) of one peptide bond and the amide hydrogen (-NH) of another.", correct: true }, { text: "The alpha-helix is a right-handed coil with intrachain H-bonds linking C=O of residue i to N-H of residue (i + 4).", correct: true }, { text: "An alpha-helix has 3.6 amino acids per turn, pitch of 5.4 Angstrom, and rise of 1.5 Angstrom per residue with R-groups projecting outward.", correct: true }, { text: "In an alpha-helix, hydrogen bonds form between residue i and residue i + 2, and R-groups project inward.", correct: false }], r: "Secondary structure local backbone H-bonds C=O to N-H (A,B). Alpha-helix right-handed i to i+4, 3.6 AAs/turn, pitch 5.4 Å, rise 1.5 Å, R-groups outward (C,D; E false)." },
+            { q: "Regarding alpha-helix breakers, evaluate the following statements:", statements: [{ text: "Proline acts as an alpha-helix breaker because its rigid ring locks the phi angle and it lacks an amide H for H-bonding.", correct: true }, { text: "Glycine acts as an alpha-helix breaker because its excess conformational flexibility destabilizes the helix.", correct: true }, { text: "Closely packed bulky R-groups can disrupt an alpha-helix.", correct: true }, { text: "Adjacent like charges (clustered Glu/Asp or Lys/Arg) disrupt an alpha-helix.", correct: true }, { text: "Proline stabilizes alpha-helices because its cyclic ring provides an extra amide hydrogen for H-bonding.", correct: false }], r: "Proline rigid ring locks phi and lacks amide H; Glycine excess flexibility; bulky R-groups or clustered like charges disrupt helix (A-D; E false)." },
+            { q: "Regarding beta-pleated sheets, evaluate the following statements:", statements: [{ text: "Beta-pleated sheets consist of extended zigzag strands stabilized by interchain (or distant intrachain) H-bonds.", correct: true }, { text: "R-groups in beta-sheets alternate above and below the sheet.", correct: true }, { text: "Antiparallel beta-sheets are slightly more stable than parallel sheets because their H-bonds run straight (linear) rather than angled.", correct: true }, { text: "Parallel beta-sheets are more stable than antiparallel sheets because their hydrogen bonds are linear.", correct: false }, { text: "Beta-pleated sheets are stabilized by hydrogen bonds between backbone C=O and N-H groups.", correct: true }], r: "Beta-sheets extended zigzag interchain/distant intrachain H-bonds R alternating above/below (A,B,E). Antiparallel more stable straight linear H-bonds vs angled parallel (C; D false)." },
+            { q: "Regarding beta-turns (hairpin bends), evaluate the following statements:", statements: [{ text: "Beta-turns are sharp 4-residue reversals connecting adjacent antiparallel beta-strands.", correct: true }, { text: "They are stabilized by an H-bond between residue 1 and residue 4.", correct: true }, { text: "Beta-turns frequently contain Proline (forces a kink) and Glycine (small side chain prevents steric clash).", correct: true }, { text: "Beta-turns are 10-residue loops stabilized by H-bonds between residue 1 and residue 10.", correct: false }, { text: "Glycine is favored in beta-turns because its small side chain prevents steric clash.", correct: true }], r: "Beta-turns sharp 4-residue reversals antiparallel strands H-bond res1-res4 containing Pro (kink) and Gly (small side chain) (A,B,C,E; D false)." },
+            { q: "Regarding supersecondary structures (motifs) and domains, evaluate the following statements:", statements: [{ text: "Recurring combinations of secondary structures form motifs such as helix-turn-helix, zinc finger, leucine zipper, and beta-barrel.", correct: true }, { text: "A domain is an independently folding, functional unit within a larger polypeptide.", correct: true }, { text: "A motif is always an independently functional protein unit that can perform the entire protein's biological activity alone.", correct: false }, { text: "Zinc finger and leucine zipper are examples of supersecondary motifs.", correct: true }, { text: "A beta-barrel is a recurring supersecondary structural motif.", correct: true }], r: "Motifs include helix-turn-helix, zinc finger, leucine zipper, beta-barrel (A,D,E). Domain = independently folding functional unit (B). Motifs are recurring combinations, not necessarily independent functional units alone (C false)." },
+            { q: "Regarding tertiary structure and its primary driving force, evaluate the following statements:", statements: [{ text: "Tertiary structure is the overall 3D folded conformation of a single polypeptide chain.", correct: true }, { text: "It brings residues distant in linear sequence close together to form active sites or binding pockets.", correct: true }, { text: "Hydrophobic interactions are the primary driving force for folding, with non-polar side chains clustering away from water in the interior.", correct: true }, { text: "Hydrogen bonds occur between polar side chains and backbone atoms.", correct: true }, { text: "Hydrophobic residues preferentially cluster on the exterior surface facing water.", correct: false }], r: "Tertiary overall 3D single chain brings distant residues together for active sites (A,B). Hydrophobic interactions primary driving force burying nonpolar inside, plus H-bonds polar (C,D; E false)." },
+            { q: "Regarding ionic bonds, van der Waals, and disulfide bonds in tertiary structure, evaluate the following statements:", statements: [{ text: "Ionic bonds (salt bridges) are electrostatic attractions between oppositely charged R-groups (e.g., Asp-/Glu- with Lys+/Arg+).", correct: true }, { text: "Disulfide bonds are strong covalent links formed by oxidation of two Cysteine sulfhydryl (-SH) groups into one cystine bridge.", correct: true }, { text: "Disulfide bonds predominate in secreted/extracellular proteins (e.g., insulin, antibodies) rather than the reducing cytosol.", correct: true }, { text: "Disulfide bonds are broken experimentally by reducing agents like beta-mercaptoethanol or dithiothreitol (DTT).", correct: true }, { text: "van der Waals interactions are strong long-range electrostatic bonds that dominate extracellular folding.", correct: false }], r: "Salt bridges Asp/Glu with Lys/Arg (A). Disulfides from two Cys -SH to cystine, extracellular/secreted e.g. insulin/Ab, cleaved by beta-ME/DTT (B-D). van der Waals are weak short-range attractions (E false)." },
+            { q: "Regarding quaternary structure, evaluate the following statements:", statements: [{ text: "Quaternary structure is the spatial arrangement and interaction of multiple folded polypeptide subunits into one functional complex.", correct: true }, { text: "Not all proteins have quaternary structure; monomeric proteins like myoglobin stop at tertiary structure.", correct: true }, { text: "Quaternary structure is stabilized by the same non-covalent interactions as tertiary structure, and some oligomeric proteins also use interchain disulfide bonds.", correct: true }, { text: "Hemoglobin is an alpha2beta2 heterotetramer whose subunit interactions permit allosteric regulation and cooperativity.", correct: true }, { text: "Hemoglobin shows a hyperbolic O2-dissociation curve while myoglobin shows a sigmoidal curve.", correct: false }], r: "Quaternary multiple subunits, not all e.g. monomeric Mb stops at tertiary (A,B). Non-covalent + interchain disulfides (C). Hb alpha2beta2 heterotetramer cooperativity sigmoidal vs Mb hyperbolic (D; E false)." },
+            { q: "Regarding molecular chaperones, evaluate the following statements:", statements: [{ text: "Molecular chaperones are heat-shock proteins such as Hsp70 and chaperonins like Hsp60.", correct: true }, { text: "They bind exposed hydrophobic patches on nascent polypeptides to prevent aggregation and assist correct folding.", correct: true }, { text: "Chaperones become a permanent part of the final folded protein structure.", correct: false }, { text: "Chaperones assist folding without becoming part of the final protein.", correct: true }, { text: "Hsp70 and Hsp60 prevent aggregation of misfolded nascent polypeptides.", correct: true }], r: "Chaperones Hsp70/Hsp60 bind exposed hydrophobic patches prevent aggregation assist folding without becoming part of final protein (A,B,D,E; C false)." },
+            { q: "Regarding protein denaturation, evaluate the following statements:", statements: [{ text: "Denaturation involves loss of secondary, tertiary, and quaternary structure with preservation of primary structure.", correct: true }, { text: "Causes include heat, extreme pH, urea, guanidine HCl, detergents (SDS), organic solvents, heavy metals (Pb2+, Hg2+), or mechanical agitation.", correct: true }, { text: "Denaturation results in loss of biological activity, decreased solubility (precipitation), and faster digestion by proteases.", correct: true }, { text: "Denaturation can sometimes be reversible (renaturation) if the denaturant is gently removed.", correct: true }, { text: "Denaturation cleaves all covalent peptide bonds converting the protein into free amino acids.", correct: false }], r: "Denaturation loses 2/3/4 structures preserving 1 structure (A; E false). Causes heat/pH/urea/SDS/heavy metals, results activity loss/precipitation/faster digestion, sometimes reversible (B-D)." },
+            { q: "Regarding protein misfolding diseases, evaluate the following statements:", statements: [{ text: "Prion diseases (e.g., Creutzfeldt-Jakob disease, BSE) convert normal alpha-helix-rich PrPc into insoluble, protease-resistant, beta-sheet-rich PrPsc.", correct: true }, { text: "Alzheimer's disease is characterized by extracellular misfolded beta-amyloid plaques and intracellular tau neurofibrillary tangles.", correct: true }, { text: "Cystic fibrosis (deltaF508) results from a misfolded CFTR chloride channel that gets trapped and degraded before reaching the plasma membrane.", correct: true }, { text: "In prion diseases, normal beta-sheet PrPsc is converted into alpha-helix PrPc.", correct: false }, { text: "Alzheimer's disease features intracellular beta-amyloid plaques and extracellular tau tangles.", correct: false }], r: "Prions convert alpha-helix PrPc to beta-sheet protease-resistant PrPsc (A; D false). Alzheimer's has extracellular beta-amyloid plaques and intracellular tau tangles (B; E false). CF deltaF508 misfolded CFTR degraded before membrane (C)." },
+            
+            // MODULE 5: ISOLATION, PURIFICATION, AND IDENTIFICATION (Q39-Q45)
+            { q: "Regarding protein isolation and differential centrifugation, evaluate the following statements:", statements: [{ text: "Extraction is typically kept cold at 0C to 4C in buffered solution with protease inhibitors to prevent denaturation and degradation.", correct: true }, { text: "Cell lysis can be achieved by homogenization, sonication, or osmotic lysis.", correct: true }, { text: "Low speed centrifugation pellets nuclei and intact cells.", correct: true }, { text: "Medium speed pellets mitochondria and lysosomes, while high/ultracentrifugation pellets microsomes and ribosomes.", correct: true }, { text: "Soluble cytosolic proteins are pelleted at low speed while nuclei remain in the supernatant.", correct: false }], r: "Cold 0-4C buffered protease inhibitors, lysis by homogenization/sonication/osmotic (A,B). Differential cent: low=nuclei/cells; medium=mitochondria/lysosomes; high=ultracentrifugation microsomes/ribosomes; soluble cytosolic in supernatant (C,D; E false)." },
+            { q: "Regarding salting in, salting out, and dialysis, evaluate the following statements:", statements: [{ text: "Low salt concentrations shield surface charges and increase protein solubility (salting in).", correct: true }, { text: "High salt concentrations (e.g., ammonium sulfate) strip the protein's hydration shell so exposed hydrophobic patches aggregate and precipitate (salting out) without denaturing the protein.", correct: true }, { text: "Dialysis uses a semi-permeable membrane with a defined molecular weight cutoff (MWCO).", correct: true }, { text: "During dialysis, large proteins remain trapped inside while salts and small molecules diffuse out.", correct: true }, { text: "Salting out permanently denatures the protein by cleaving peptide bonds.", correct: false }], r: "Low salt shields charges = salting in (A). High salt strips hydration shell precipitating without denaturation (B; E false). Dialysis semi-permeable MWCO traps large proteins while small molecules diffuse out (C,D)." },
+            { q: "Regarding Gel Filtration and Ion-Exchange Chromatography, evaluate the following statements:", statements: [{ text: "Gel filtration (size-exclusion) separates proteins by size/mass where large proteins elute first because they bypass bead pores.", correct: true }, { text: "In gel filtration, small proteins elute last because they enter and are slowed inside the pores.", correct: true }, { text: "Ion-exchange separates by net charge: cation-exchange resin (negative beads) binds positively charged proteins when buffer pH < pI.", correct: true }, { text: "Anion-exchange resin (positive beads) binds negatively charged proteins when buffer pH > pI, and elution occurs by raising salt concentration or shifting pH toward pI.", correct: true }, { text: "In gel filtration, small proteins elute first while large proteins elute last.", correct: false }], r: "Gel filtration size/mass: large elute first bypass pores, small elute last slowed inside pores (A,B; E false). Cation exchange neg beads binds positive pH<pI; Anion positive beads binds negative pH>pI eluted by salt or pH to pI (C,D)." },
+            { q: "Regarding Affinity Chromatography, HPLC, and Reverse-Phase Chromatography, evaluate the following statements:", statements: [{ text: "Affinity chromatography separates by specific biological binding such as enzyme-substrate, receptor-ligand, antibody-antigen, or His-tagged proteins on Ni2+ columns.", correct: true }, { text: "His-tagged proteins on Ni2+ columns are eluted with imidazole.", correct: true }, { text: "Affinity chromatography offers the highest specificity and purification fold.", correct: true }, { text: "HPLC uses high-pressure column systems for rapid, sharp resolution.", correct: true }, { text: "Reverse-phase chromatography separates peptides and proteins based on their net charge and isoelectric point.", correct: false }], r: "Affinity specific binding e.g. His-tag Ni2+ eluted imidazole highest specificity (A-C). HPLC high pressure rapid sharp (D). Reverse-phase separates based on hydrophobicity, not pI/charge (E false)." },
+            { q: "Regarding SDS-PAGE and Native PAGE, evaluate the following statements:", statements: [{ text: "SDS denatures proteins and binds uniformly (~1.4 g SDS per 1 g protein), masking intrinsic charge with a uniform negative charge-to-mass ratio.", correct: true }, { text: "SDS-PAGE separates proteins purely by molecular weight/mass, with smaller proteins migrating faster toward the positive anode (distance inversely proportional to log[MW]).", correct: true }, { text: "SDS-PAGE is often combined with beta-mercaptoethanol or DTT to cleave disulfide bonds and resolve individual subunits.", correct: true }, { text: "Native PAGE is performed without SDS or reducing agents, retains biological activity, and separates by charge and size/shape.", correct: true }, { text: "In SDS-PAGE, larger proteins migrate faster toward the positive anode than smaller proteins.", correct: false }], r: "SDS denatures binds ~1.4g/g uniform negative charge-to-mass separates purely MW smaller faster toward anode inverse log[MW], with beta-ME/DTT cleaves disulfides (A-C; E false). Native PAGE no SDS/reducing retains activity separates charge and size/shape (D)." },
+            { q: "Regarding Isoelectric Focusing, 2D Gel Electrophoresis, and Western Blot, evaluate the following statements:", statements: [{ text: "Isoelectric Focusing (IEF) separates proteins strictly by their Isoelectric Point (pI) across a pH gradient gel until pH = pI (net charge = 0).", correct: true }, { text: "2D Gel Electrophoresis couples IEF (first dimension, separates by pI) with SDS-PAGE (second dimension, separates by MW).", correct: true }, { text: "Western Blot transfers proteins from an SDS-PAGE gel onto a nitrocellulose/PVDF membrane.", correct: true }, { text: "Western Blot detects a specific target protein using primary and labeled secondary antibodies.", correct: true }, { text: "2D Gel Electrophoresis separates proteins by molecular weight in the first dimension and by pI in the second dimension.", correct: false }], r: "IEF by pI until pH=pI zero charge (A). 2D couples IEF 1st (pI) with SDS-PAGE 2nd (MW) (B; E false). Western transfers SDS-PAGE to nitrocellulose/PVDF detecting target with primary and labeled secondary Ab (C,D)." },
+            { q: "Regarding Edman degradation and Mass Spectrometry, evaluate the following statements:", statements: [{ text: "Edman degradation sequences a polypeptide stepwise from the N-terminus using phenylisothiocyanate (PITC).", correct: true }, { text: "Edman degradation is reliable up to about 50 amino acids.", correct: true }, { text: "Mass spectrometry (MALDI-TOF / ESI) measures exact mass-to-charge ratio (m/z) to identify proteins and sequence fragments rapidly.", correct: true }, { text: "Edman degradation sequences proteins from the C-terminus using carboxypeptidase.", correct: false }, { text: "ESI is an ionization technique used in mass spectrometry alongside MALDI-TOF.", correct: true }], r: "Edman stepwise N-terminus using PITC reliable up to ~50 AAs (A,B; D false). Mass spec MALDI-TOF/ESI measures m/z rapidly (C,E)." },
+            
+            // MODULE 6: BASIC PRINCIPLES OF TESTS FOR PROTEINS AND AMINO ACIDS (Q46-Q50)
+            { q: "Regarding the Biuret Test, evaluate the following statements:", statements: [{ text: "Biuret test is the standard general test for proteins.", correct: true }, { text: "Under alkaline conditions, cupric ions (Cu2+) coordinate with unshared electron pairs of peptide bond nitrogen atoms.", correct: true }, { text: "The test is named after biuret formed by heating urea, which contains two amide linkages and gives the same reaction.", correct: true }, { text: "Molecule must have at least two peptide bonds (a tripeptide or larger), so free amino acids and dipeptides test negative.", correct: true }, { text: "Biuret test yields a blue complex that is quantified at 280 nm.", correct: false }], r: "Biuret general protein test alkaline Cu2+ coordinates peptide bond nitrogen named after biuret heating urea requires >=2 peptide bonds tripeptide+ violet/purple complex quantified at 540 nm (A-D; E false)." },
+            { q: "Regarding the Ninhydrin Test, evaluate the following statements:", statements: [{ text: "Ninhydrin detects free alpha-amino groups.", correct: true }, { text: "It yields Ruhemann's purple measured at 570 nm.", correct: true }, { text: "It is positive for all alpha-amino acids, peptides, and proteins carrying a free amino group.", correct: true }, { text: "Proline and hydroxyproline (imino acids) yield a yellow color measured at 440 nm.", correct: true }, { text: "Proline produces Ruhemann's purple at 570 nm just like other alpha-amino acids.", correct: false }], r: "Ninhydrin detects free alpha-amino groups yielding Ruhemann's purple 570 nm positive all alpha-AA/peptides/proteins; exception Proline/hydroxyproline yellow 440 nm (A-D; E false)." },
+            { q: "Regarding the Lowry (Folin-Ciocalteu) Assay, evaluate the following statements:", statements: [{ text: "Lowry assay combines the Biuret reaction with reduction of phosphomolybdic-phosphotungstic reagent by Tyrosine and Tryptophan residues.", correct: true }, { text: "It produces a blue complex measured around 660 to 750 nm.", correct: true }, { text: "It is far more sensitive than Biuret alone.", correct: true }, { text: "Lowry assay quantifies proteins at 540 nm via cupric ion coordination only.", correct: false }, { text: "Tyrosine and Tryptophan residues reduce the phosphomolybdic-phosphotungstic reagent in Lowry assay.", correct: true }], r: "Lowry combines Biuret + phosphomolybdic-phosphotungstic reduction by Tyr/Trp blue 660-750 nm far more sensitive than Biuret (A,B,C,E; D false)." },
+            { q: "Regarding the Bradford Assay and UV Absorbance at 280 nm, evaluate the following statements:", statements: [{ text: "Bradford assay uses Coomassie Brilliant Blue G-250 dye binding basic (Arg, Lys, His) and aromatic residues.", correct: true }, { text: "In Bradford assay, dye shifts absorbance maximum from 465 nm (red-brown) to 595 nm (blue).", correct: true }, { text: "UV absorbance at 280 nm detects aromatic residues: Tryptophan strongly, Tyrosine moderately, Phenylalanine weakly.", correct: true }, { text: "UV absorbance at 280 nm is a non-destructive method to estimate protein concentration.", correct: true }, { text: "Peptide bonds absorb UV light maximally at 280 nm, while aromatic residues absorb near 214-220 nm.", correct: false }], r: "Bradford Coomassie G-250 binds basic Arg/Lys/His + aromatic shifts 465 red-brown to 595 blue (A,B). UV 280 Trp strong Tyr mod Phe weak non-destructive (C,D). Peptide bonds absorb 214-220 nm, aromatic at 280 nm (E false)." },
+            { q: "Regarding urine protein screening tests, evaluate the following statements:", statements: [{ text: "Heat & Acetic Acid Coagulation Test detects heat-coagulable proteins such as albumin in urine.", correct: true }, { text: "In this test, heating unfolds the protein and acetic acid drops the pH near the protein's pI to form a white cloudy precipitate.", correct: true }, { text: "Heller's Ring Test uses strong mineral acid (conc. HNO3) or organic acid to precipitate proteins in urine.", correct: true }, { text: "Sulfosalicylic Acid Test precipitates proteins in urine forming a white ring or turbidity indicating proteinuria.", correct: true }, { text: "Heat and acetic acid coagulates proteins by raising pH far above pI, preventing precipitation.", correct: false }], r: "Heat & acetic acid detects heat-coagulable albumin in urine; heating unfolds and acetic acid drops pH near pI forming white precipitate (A,B; E false). Heller's ring conc. HNO3 and Sulfosalicylic acid form white ring/turbidity for proteinuria (C,D)." }
+        ];
+
+        let candidateID = ""; 
+        let candidateDept = ""; 
+        let questions = []; 
+        let currentQ = 0; 
+        let answers = {}; 
+        let flagged = {}; 
+        let timeLeft = TOTAL_TIME_SECONDS; 
+        let isSubmitted = false; 
+        let timerInterval;
+        let examStartTime = 0;
+        const appDiv = document.getElementById('app');
+
+        window.addEventListener('beforeunload', (e) => {
+            if (!isSubmitted && candidateID && timeLeft > 0) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        const icons = {
+            user: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            book: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /></svg>`,
+            clock: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            check: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>`,
+            flag: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" /></svg>`,
+            flagSolid: `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd" /></svg>`
+        };
+
+        const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+
+        function getActiveStateKey(id) { return `tlt_active_exam_${EXAM_KEY}_${id}`; }
+
+        function saveActiveState() {
+            if (!candidateID || isSubmitted) return;
+            const state = { candidateID, candidateDept, questions, currentQ, answers, flagged, examStartTime, totalTime: TOTAL_TIME_SECONDS };
+            localStorage.setItem(getActiveStateKey(candidateID), JSON.stringify(state));
+        }
+
+        function clearActiveState() {
+            if (candidateID) localStorage.removeItem(getActiveStateKey(candidateID));
+        }
+
+        function initApp() {
+            const rawSession = localStorage.getItem('tlt_session');
+            let sessionID = "";
+            if (rawSession) { try { sessionID = JSON.parse(rawSession).id || ""; } catch(e) {} }
+
+            if (sessionID) {
+                const activeStateRaw = localStorage.getItem(getActiveStateKey(sessionID));
+                if (activeStateRaw) {
+                    try {
+                        const state = JSON.parse(activeStateRaw);
+                        const elapsed = Math.floor((Date.now() - state.examStartTime) / 1000);
+                        const remaining = state.totalTime - elapsed;
+
+                        if (remaining > 0) {
+                            candidateID = state.candidateID; candidateDept = state.candidateDept;
+                            questions = state.questions; currentQ = state.currentQ || 0;
+                            answers = state.answers || {}; flagged = state.flagged || {};
+                            timeLeft = remaining; examStartTime = state.examStartTime;
+                            startTimer(); renderExam(); return;
+                        } else {
+                            candidateID = state.candidateID; candidateDept = state.candidateDept;
+                            questions = state.questions; answers = state.answers || {}; 
+                            flagged = state.flagged || {}; timeLeft = 0;
+                            clearActiveState(); submitQuiz(); return;
+                        }
+                    } catch(e) {}
+                }
+            }
+
+            renderLogin();
+            if (sessionID) {
+                const idField = document.getElementById('cand-id');
+                if (idField) { idField.value = sessionID; validateInput(); }
+            }
+        }
+
+        function validateInput() {
+            const idInput = document.getElementById('cand-id').value.trim().toUpperCase();
+            const dInput = document.getElementById('cand-dept').value.trim();
+            const btn = document.getElementById('start-btn');
+            const errorMsg = document.getElementById('id-error');
+            const isValidId = /^TLT260(59\d{2}|60\d{2}|6100)$/.test(idInput);
+            
+            if (idInput !== "" && !isValidId) errorMsg.classList.remove('opacity-0');
+            else errorMsg.classList.add('opacity-0');
+
+            if (isValidId && dInput) { 
+                btn.disabled = false; 
+                btn.className = "w-full py-3.5 mt-2 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-900/50 transition-all active:scale-[0.98]"; 
+            } else { 
+                btn.disabled = true; 
+                btn.className = "w-full py-3.5 mt-2 rounded-xl font-semibold text-slate-500 bg-slate-800 cursor-not-allowed transition-all"; 
+            }
+        }
+
+        function startExam() {
+            candidateID = document.getElementById('cand-id').value.trim().toUpperCase(); 
+            candidateDept = document.getElementById('cand-dept').value.trim();
+            localStorage.setItem('tlt_session', JSON.stringify({ id: candidateID, timestamp: Date.now() }));
+
+            questions = [...rawQuestions]; 
+
+            examStartTime = Date.now(); timeLeft = TOTAL_TIME_SECONDS;
+            saveActiveState(); startTimer(); renderExam();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+                timeLeft = TOTAL_TIME_SECONDS - elapsed;
+
+                if (timeLeft > 0 && !isSubmitted) { 
+                    const display = document.getElementById('timer-display');
+                    if (display) { 
+                        display.innerText = formatTime(timeLeft); 
+                        if (timeLeft < 300) display.parentElement.classList.add('text-red-400', 'animate-pulse'); 
+                    }
+                } else if (timeLeft <= 0 && !isSubmitted) {
+                    clearInterval(timerInterval); submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function renderLogin() {
+            const timeInMinutes = Math.floor(TOTAL_TIME_SECONDS / 60);
+            appDiv.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-full p-8 md:p-12">
+                    <div class="w-16 h-16 bg-blue-900/50 text-blue-400 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-blue-800/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-900/30 px-3 py-1 rounded border border-blue-800/30 mb-3">${EXAM_SUBJECT}</span>
+                    <h1 class="text-3xl font-bold text-white tracking-tight text-center mb-2">${EXAM_TOPIC}</h1>
+                    <p class="text-slate-400 text-center mb-8 max-w-sm">Enter details to proceed. You have <strong>${timeInMinutes} minutes</strong> for <strong>${rawQuestions.length} questions (5 statements each)</strong>. <br><span class="text-red-400 font-bold mt-2 inline-block">NOTE: Negative marking applies (-0.25 for incorrect statements).</span></p>
+                    <div class="w-full max-w-md space-y-4">
+                        <form onsubmit="event.preventDefault(); if(!document.getElementById('start-btn').disabled) startExam();" class="w-full">
+                            <div class="relative mb-4">${icons.user}<input type="text" id="cand-id" name="tlt_exam_cand_id" autocomplete="username" oninput="validateInput()" class="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:bg-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all text-white placeholder:text-slate-600 font-mono uppercase" placeholder="ID (e.g. TLT2605900)"><p id="id-error" class="text-xs text-red-400 mt-1.5 font-medium ml-1 opacity-0 transition-opacity">Access Denied. ID not in registry.</p></div>
+                            <div class="relative">${icons.book}<input type="text" id="cand-dept" oninput="validateInput()" class="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:bg-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition-all text-white placeholder:text-slate-600" placeholder="Department / Course"></div>
+                            <button type="submit" id="start-btn" disabled class="w-full py-3.5 mt-6 rounded-xl font-semibold text-slate-500 bg-slate-800 cursor-not-allowed transition-all">Start Assessment</button>
+                        </form>
+                    </div>
+                </div>`;
+        }
+
+        function renderExam() {
+            let savedScroll = 0;
+            const existingGrid = document.getElementById('q-nav-grid');
+            if (existingGrid) savedScroll = existingGrid.scrollLeft;
+
+            const q = questions[currentQ]; 
+            
+            let answeredStatements = 0;
+            Object.values(answers).forEach(ansArr => {
+                ansArr.forEach(val => { if (val !== null && val !== undefined) answeredStatements++; });
+            });
+            const totalStatements = questions.length * 5;
+            const progressPct = (answeredStatements / totalStatements) * 100;
+
+            const isFlagged = flagged[currentQ] || false;
+            
+            let gridHTML = `<div id="q-nav-grid" class="flex gap-2 overflow-x-auto pb-3 custom-scroll mb-6">`;
+            questions.forEach((_, idx) => {
+                const hasAns = answers[idx] && answers[idx].some(v => v !== null);
+                const isCurr = idx === currentQ;
+                const isF = flagged[idx];
+                let btnClass = "min-w-[36px] h-9 rounded-lg font-medium text-xs flex items-center justify-center transition-all flex-shrink-0 cursor-pointer ";
+                if (isCurr && hasAns) btnClass += "bg-blue-600 text-white shadow-md shadow-blue-500/30";
+                else if (isCurr) btnClass += "border-2 border-blue-500 text-blue-400 bg-blue-950/50";
+                else if (isF) btnClass += "bg-yellow-900/50 text-yellow-400 border border-yellow-700/50 hover:bg-yellow-900";
+                else if (hasAns) btnClass += "bg-slate-800 text-slate-200 hover:bg-slate-700";
+                else btnClass += "bg-slate-950 text-slate-500 border border-slate-800 hover:border-slate-700 hover:text-slate-300";
+                gridHTML += `<div id="q-btn-${idx}" onclick="jumpToQ(${idx})" class="${btnClass}">${idx + 1}</div>`;
+            }); 
+            gridHTML += `</div>`;
+
+            let statementsHTML = `<div class="space-y-4 mt-6">`;
+            q.statements.forEach((stmt, idx) => {
+                const userAns = answers[currentQ] ? answers[currentQ][idx] : null;
+                const isTrue = userAns === true;
+                const isFalse = userAns === false;
+                const letter = String.fromCharCode(65 + idx);
+
+                statementsHTML += `
+                <div class="flex flex-col md:flex-row md:items-center gap-4 p-4 rounded-xl border-2 transition-all ${isTrue ? 'border-green-500 bg-green-950/20' : isFalse ? 'border-red-500 bg-red-950/20' : 'border-slate-800 bg-slate-950/50'}">
+                    <div class="flex-1 flex items-start gap-3">
+                        <span class="font-bold text-slate-500 mt-0.5">${letter}.</span>
+                        <span class="text-slate-200 text-base leading-relaxed">${stmt.text}</span>
+                    </div>
+                    <div class="flex gap-2 shrink-0 md:ml-4">
+                        <button onclick="selectTF(${idx}, true)" class="px-6 py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider ${isTrue ? 'bg-green-600 text-white shadow-lg shadow-green-900/50 scale-105' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'} transition-all active:scale-95">True</button>
+                        <button onclick="selectTF(${idx}, false)" class="px-6 py-2.5 rounded-lg font-bold text-xs uppercase tracking-wider ${isFalse ? 'bg-red-600 text-white shadow-lg shadow-red-900/50 scale-105' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'} transition-all active:scale-95">False</button>
+                    </div>
+                </div>`;
+            }); 
+            statementsHTML += `</div>`;
+
+            appDiv.innerHTML = `
+                <div class="bg-slate-950 text-white px-6 py-4 flex justify-between items-center flex-wrap gap-4 border-b border-slate-800">
+                    <div class="flex-1 min-w-0">
+                        <span class="text-[11px] font-bold text-blue-400 uppercase tracking-widest">${EXAM_SUBJECT}</span>
+                        <h2 class="text-sm font-bold text-slate-200">${EXAM_TOPIC}</h2>
+                        <div class="text-xs mt-1 font-mono text-slate-400 truncate">${candidateID} <span class="text-slate-600 mx-1">•</span> <span class="font-sans">${candidateDept}</span></div>
+                    </div>
+                    <div class="flex items-center gap-4 shrink-0">
+                        <button onclick="toggleFlag()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border ${isFlagged ? 'bg-yellow-900/40 border-yellow-700/50 text-yellow-400' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'} transition-colors text-xs font-semibold">
+                            ${isFlagged ? icons.flagSolid : icons.flag} ${isFlagged ? 'Flagged' : 'Flag for Review'}
+                        </button>
+                        <div class="flex items-center gap-2 bg-slate-900 px-4 py-2 rounded-lg border border-slate-800 font-mono text-lg font-bold text-blue-400 shadow-inner">${icons.clock}<span id="timer-display">${formatTime(Math.max(0, timeLeft))}</span></div>
+                    </div>
+                </div>
+                <div class="h-1 w-full bg-slate-950"><div class="h-full bg-blue-500 transition-all duration-300" style="width: ${progressPct}%"></div></div>
+                <div class="p-6 md:p-8 flex-1 flex flex-col">
+                    ${gridHTML}
+                    <div class="flex-1">
+                        <div class="flex items-start gap-4 mb-2">
+                            <span class="text-4xl font-black text-slate-700">${currentQ + 1}</span>
+                            <h2 class="text-lg md:text-xl font-semibold text-white leading-snug mt-1">${q.q}</h2>
+                        </div>
+                        ${statementsHTML}
+                    </div>
+                    <div class="mt-10 flex justify-between items-center">
+                        <button onclick="changeQ(-1)" class="px-6 py-3 rounded-xl font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed" ${currentQ === 0 ? 'disabled' : ''}>← Previous</button>
+                        ${currentQ === questions.length - 1 ? `<button onclick="submitQuiz()" class="px-8 py-3 rounded-xl font-bold text-white bg-green-600 hover:bg-green-500 shadow-lg shadow-green-900/30 transition-all active:scale-95">Submit Exam</button>` : `<button onclick="changeQ(1)" class="px-8 py-3 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors shadow-md active:scale-95">Next →</button>`}
+                    </div>
+                </div>`;
+
+            const newGrid = document.getElementById('q-nav-grid');
+            if (newGrid) {
+                newGrid.scrollLeft = savedScroll;
+                const activeBtn = document.getElementById(`q-btn-${currentQ}`);
+                if (activeBtn) {
+                    const gridRect = newGrid.getBoundingClientRect();
+                    const btnRect = activeBtn.getBoundingClientRect();
+                    if (btnRect.left < gridRect.left || btnRect.right > gridRect.right) {
+                        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                }
+            }
+        }
+
+        async function submitQuiz() {
+            isSubmitted = true; clearInterval(timerInterval); clearActiveState();
+
+            appDiv.innerHTML = `<div class="flex flex-col items-center justify-center h-full p-12"><div class="w-12 h-12 border-4 border-slate-800 border-t-blue-500 rounded-full animate-spin mb-4"></div><p class="text-slate-400 font-medium animate-pulse">Calculating score & applying negative marking...</p></div>`;
+            
+            const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+            const timeSpentSeconds = Math.min(TOTAL_TIME_SECONDS, elapsed > 0 ? elapsed : TOTAL_TIME_SECONDS - timeLeft); 
+            
+            let score = 0;
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let unattemptedCount = 0;
+
+            questions.forEach((q, index) => {
+                const userAns = answers[index] || [];
+                q.statements.forEach((stmt, sIdx) => {
+                    const ans = userAns[sIdx];
+                    if (ans === null || ans === undefined) {
+                        unattemptedCount++;
+                    } else if (ans === stmt.correct) {
+                        score += 1;
+                        correctCount++;
+                    } else {
+                        score -= 0.25;
+                        incorrectCount++;
+                    }
+                });
+            });
+
+            const maxScore = questions.length * 5;
+            const percentage = Math.max(0, (score / maxScore) * 100);
+            
+            let emailStatus = "";
+            const now = new Date();
+            const dateStr = now.toLocaleDateString();
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            const newRecord = { examTitle: EXAM_TOPIC, subject: EXAM_SUBJECT, score: score.toFixed(2), total: maxScore, percent: Math.round(percentage), date: dateStr, time: timeStr };
+
+            try {
+                const storageKey = 'tlt_score_history_' + candidateID;
+                const existingHistory = JSON.parse(localStorage.getItem(storageKey) || "[]");
+                existingHistory.unshift(newRecord);
+                localStorage.setItem(storageKey, JSON.stringify(existingHistory));
+            } catch(e) {}
+
+            if (WEB3FORMS_ACCESS_KEY) {
+                try {
+                    const response = await fetch('https://api.web3forms.com/submit', { 
+                        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, 
+                        body: JSON.stringify({ 
+                            access_key: WEB3FORMS_ACCESS_KEY, 
+                            name: candidateID, email: "system@mockexam.com", 
+                            subject: `Exam Result: ${candidateID} - ${Math.round(percentage)}% (${EXAM_TOPIC})`, 
+                            from_name: "Mock Exam Portal", 
+                            Subject: EXAM_SUBJECT, Topic: EXAM_TOPIC, Candidate_ID: candidateID, 
+                            Department: candidateDept, 
+                            Raw_Score: `${score} out of ${maxScore}`, 
+                            Percentage: `${Math.round(percentage)}%`,
+                            Negative_Marking: "Yes (-0.25 per incorrect statement)",
+                            Time_Spent: formatTime(timeSpentSeconds) 
+                        }) 
+                    });
+                    if (response.status === 200) { emailStatus = `<div class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-green-950/60 text-green-400 text-sm font-semibold rounded-full border border-green-800/60">${icons.check} Result verified & logged</div>`; } else { throw new Error("Failed"); }
+                } catch (e) { emailStatus = `<div class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-red-950/60 text-red-400 text-sm font-semibold rounded-full border border-red-800/60">${icons.x} Verification offline. Saved locally.</div>`; }
+            } 
+            renderResults(score, percentage, correctCount, incorrectCount, unattemptedCount, emailStatus, dateStr, timeStr);
+        }
+
+        let currentResultFilter = 'all';
+
+        function renderResults(score, percentage, correctCount, incorrectCount, unattemptedCount, emailStatus, dateStr, timeStr) {
+            const displayPercent = Math.round(percentage);
+            const strokeColor = displayPercent >= 70 ? '#22c55e' : displayPercent >= 50 ? '#f59e0b' : '#ef4444';
+            
+            appDiv.innerHTML = `
+                <div class="bg-slate-950 text-white p-6 md:p-8 text-center border-b border-slate-800">
+                    <span class="inline-block text-[11px] font-bold tracking-widest uppercase bg-blue-900/40 text-blue-400 border border-blue-800/50 px-3 py-1 rounded mb-2">${EXAM_SUBJECT}</span>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">${EXAM_TOPIC}</h1>
+                    <div class="flex justify-center items-center gap-4 mt-3 pt-3 border-t border-slate-800/80 font-mono text-xs text-slate-400">
+                        <span class="text-blue-400 font-bold">${candidateID}</span> <span class="text-slate-600">•</span> <span class="text-slate-300 font-sans">${candidateDept}</span> <span class="text-slate-600">•</span> <span>${dateStr} ${timeStr}</span>
+                    </div>
+                </div>
+
+                <div class="p-6 md:p-8 text-center border-b border-slate-800">
+                    <div class="relative w-40 h-40 mx-auto mb-2">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle" stroke="${strokeColor}" stroke-dasharray="${displayPercent}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <text x="18" y="21" class="percentage">${displayPercent}%</text>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-black text-white mb-1">${score.toFixed(2)} / ${questions.length * 5} Marks</h2>
+                    <p class="text-xs text-slate-400 mb-4 uppercase tracking-wider font-semibold">${displayPercent >= 70 ? 'Distinction Standard' : displayPercent >= 50 ? 'Pass Standard' : 'Requires Revision'}</p>
+                    
+                    <div class="inline-block bg-red-950/30 border border-red-900/50 rounded-lg px-4 py-2 mb-6">
+                        <span class="text-xs font-bold text-red-400 uppercase tracking-widest block mb-1">Negative Marking Applied (-0.25)</span>
+                        <div class="flex justify-center gap-4 text-xs font-mono">
+                            <span class="text-green-400">✓ ${correctCount} Correct</span>
+                            <span class="text-red-400">✗ ${incorrectCount} Incorrect</span>
+                            <span class="text-slate-400">- ${unattemptedCount} Unattempted</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center mt-2">
+                        <a href="index.html" class="inline-flex items-center justify-center px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl transition-all text-sm shadow-lg shadow-blue-900/30 active:scale-95">Return to Dashboard</a>
+                    </div>
+                    ${emailStatus}
+                </div>
+
+                <div class="p-6 md:p-10 bg-slate-950 flex-1">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                        <h3 class="text-lg font-bold text-white">Detailed Question Analysis</h3>
+                        <div class="flex gap-2 bg-slate-900 p-1 rounded-lg border border-slate-800 overflow-x-auto custom-scroll w-full md:w-auto">
+                            <button onclick="setResultFilter('all')" id="filter-btn-all" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-blue-600 text-white whitespace-nowrap">All</button>
+                            <button onclick="setResultFilter('correct')" id="filter-btn-correct" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Fully Correct</button>
+                            <button onclick="setResultFilter('incorrect')" id="filter-btn-incorrect" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap">Has Errors</button>
+                        </div>
+                    </div>
+                    <div id="results-container" class="space-y-6"></div>
+                </div>
+            `;
+            currentResultFilter = 'all';
+            renderResultQuestions();
+        }
+
+        function setResultFilter(filter) {
+            currentResultFilter = filter;
+            ['all', 'correct', 'incorrect'].forEach(f => {
+                const btn = document.getElementById(`filter-btn-${f}`);
+                if (f === filter) btn.className = "px-3 py-1.5 text-xs font-semibold rounded-md bg-blue-600 text-white whitespace-nowrap";
+                else btn.className = "px-3 py-1.5 text-xs font-semibold rounded-md text-slate-400 hover:text-white whitespace-nowrap";
+            });
+            renderResultQuestions();
+        }
+
+        function renderResultQuestions() {
+            const container = document.getElementById('results-container');
+            container.innerHTML = '';
+            let count = 0;
+
+            questions.forEach((q, index) => {
+                const userAns = answers[index] || [];
+                let qCorrect = 0;
+                let qIncorrect = 0;
+                let qUnattempted = 0;
+
+                const stmtHTML = q.statements.map((stmt, sIdx) => {
+                    const uAns = userAns[sIdx];
+                    const isCorrect = uAns === stmt.correct;
+                    const isAnswered = uAns !== null && uAns !== undefined;
+                    const letter = String.fromCharCode(65 + sIdx);
+
+                    if (!isAnswered) qUnattempted++;
+                    else if (isCorrect) qCorrect++;
+                    else qIncorrect++;
+
+                    let statusIcon = '';
+                    let bgClass = '';
+                    if (!isAnswered) {
+                        statusIcon = `<span class="text-xs font-bold text-slate-500">Skipped</span>`;
+                        bgClass = 'bg-slate-900/50 border-slate-800';
+                    } else if (isCorrect) {
+                        statusIcon = `<span class="text-xs font-bold text-green-400">+1</span>`;
+                        bgClass = 'bg-slate-950 border-green-900/30';
+                    } else {
+                        statusIcon = `<span class="text-xs font-bold text-red-400">-0.25</span>`;
+                        bgClass = 'bg-slate-950 border-red-900/30';
+                    }
+
+                    return `
+                        <div class="flex items-start gap-3 p-3 rounded-lg border ${bgClass}">
+                            <span class="font-bold text-slate-500 mt-0.5">${letter}.</span>
+                            <div class="flex-1">
+                                <span class="text-sm text-slate-300 block mb-1">${stmt.text}</span>
+                                <div class="flex gap-4 text-[11px] font-mono">
+                                    <span class="${isAnswered ? (isCorrect ? 'text-green-400' : 'text-red-400') : 'text-slate-500'}">Your Answer: ${isAnswered ? (uAns ? 'True' : 'False') : 'None'}</span>
+                                    <span class="text-green-400">Correct: ${stmt.correct ? 'True' : 'False'}</span>
+                                </div>
+                            </div>
+                            <div class="shrink-0 mt-1">${statusIcon}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                const isFullyCorrect = qIncorrect === 0 && qUnattempted === 0;
+                if (currentResultFilter === 'correct' && !isFullyCorrect) return;
+                if (currentResultFilter === 'incorrect' && isFullyCorrect) return;
+
+                count++;
+                
+                container.innerHTML += `
+                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-sm">
+                        <p class="font-semibold text-white text-base md:text-lg mb-4 leading-snug">
+                            <span class="text-slate-500 font-bold mr-2">${index + 1}.</span>${q.q}
+                        </p>
+                        <div class="space-y-3 mb-6">${stmtHTML}</div>
+                        <div class="bg-blue-950/30 p-4 rounded-xl border border-blue-900/40">
+                            <span class="flex items-center gap-2 font-bold text-blue-400 text-xs uppercase tracking-wider mb-2">Rationale</span>
+                            <p class="text-sm text-slate-300 leading-relaxed">${q.r}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (count === 0) {
+                container.innerHTML = `<p class="text-slate-500 text-center py-8">No questions match this filter.</p>`;
+            }
+        }
+
+        function formatTime(seconds) { 
+            const m = Math.floor(seconds / 60).toString().padStart(2, '0'); 
+            const s = (seconds % 60).toString().padStart(2, '0'); 
+            return `${m}:${s}`; 
+        }
+
+        window.selectTF = function(stmtIdx, val) { 
+            if (isSubmitted) return; 
+            if (!answers[currentQ]) answers[currentQ] = Array(5).fill(null);
+            answers[currentQ][stmtIdx] = val;
+            saveActiveState(); 
+            renderExam(); 
+        }
+        
+        window.changeQ = function(delta) { 
+            if (isSubmitted) return; 
+            const newQ = currentQ + delta; 
+            if (newQ >= 0 && newQ < questions.length) { 
+                currentQ = newQ; saveActiveState(); renderExam(); 
+            } 
+        }
+        
+        window.jumpToQ = function(idx) { 
+            if (isSubmitted) return; 
+            currentQ = idx; saveActiveState(); renderExam(); 
+        }
+        
+        window.toggleFlag = function() {
+            if (isSubmitted) return;
+            flagged[currentQ] = !flagged[currentQ];
+            saveActiveState(); renderExam();
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
